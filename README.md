@@ -33,6 +33,7 @@ Pour qu'un setup apparaisse chez tout le monde dans **Setups…**, il faut l'ajo
 ## Organisation du projet
 
 ```
+index.html                  page d'accueil (même contenu que ce README)
 Roche-P10Evo/
 ├── p10w-evo2-setup.html    la page (structure seule)
 ├── css/style.css           styles
