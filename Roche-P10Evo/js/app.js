@@ -448,7 +448,7 @@ function sheetBoxes(){if(SHEET_BOXES) return SHEET_BOXES; const m={}, put=(id,b)
   ST.forEach(([id,b])=>{if(id==='esc_setup'){['esc_boost','esc_turbo','timing_total'].forEach(k=>put(k,b)); return;}
     put(id==='pb_fr'?'link_pos':id.replace(/_o$/,''),b);});
   Object.entries(SB).forEach(([k,map])=>{const id=k in F?k:k.replace(/(b|2)$/,''); Object.values(map).forEach(b=>put(id,b));});
-  put('shock_pos',[463.3,577.3,481.8,585.9]); Object.entries(SBANDS).forEach(([id,t])=>t.forEach(b=>put(id,b))); put('memo',[207,785,579.1,830]);
+  Object.entries(SBANDS).forEach(([id,t])=>t.forEach(b=>put(id,b))); put('memo',[207,785,579.1,830]);
   m.fdr=(m.fdr||[]).concat(m.rollout||[]); return SHEET_BOXES=m;}
 function sheetBtn(id){const b=el('button','shbtn','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg>');
   b.type='button'; b.title=L('Show on the Roche setup sheet','Voir sur la fiche Roche'); b.setAttribute('aria-label',b.title);
@@ -487,17 +487,13 @@ function sheetOverlay(interactive){
       else v.forEach(x=>map[x]&&tick(map[x]));}
     else{const v=norm(f,c[id]); if(map[v]) tick(map[v]);}
     Object.values(map).forEach(b=>hit(id,b));});
-  /* centre shock position: the two digit boxes */
-  {const n=num(c.shock_pos), bx=[[463.3,577.3,471.8,585.8],[473.3,577.4,481.8,585.9]];
-   if(n!=null){const s=String(Math.round(n)).padStart(2,' ').slice(-2); [...s].forEach((ch,i)=>{if(ch!==' ') write(ch,bx[i],{a:'c',fs:7,pl:0,pr:0});});}
-   bx.forEach(b=>hit('shock_pos',b));}
   /* additive stripes: 4 per tyre, laid over the drawn tyre outline */
   Object.entries(SBANDS).forEach(([id,tyres])=>{const v=Array.isArray(c[id])?c[id]:[];
     tyres.forEach((t,ti)=>{const w=(t[2]-t[0])/4; for(let k=0;k<4;k++) if(v[ti*4+k]) fill.push(`<rect x="${(t[0]+w*k+.6).toFixed(1)}" y="${(t[1]+2).toFixed(1)}" width="${(w-1.2).toFixed(1)}" height="${(t[3]-t[1]-4).toFixed(1)}" rx="1.5"/>`);
       hit(id,t);});});
   /* memo: extra values the sheet has no box for, then the notes */
   {const ex=[], add=(id,s)=>{if(s) ex.push((F[id]?T(F[id].l).replace(/\s*\(.*$/,''):id)+' : '+s);}, fo=id=>{const n=norm(F[id],c[id]); return n?fmt(F[id],c[id]):'';};
-   add('best5',val('best5')); add('damper',fo('damper')); add('link_pos',norm(F.link_pos,c.link_pos)==='flat'?fo('link_pos'):''); add('link_angle',fo('link_angle')); add('pod_plate',fo('pod_plate'));
+   add('best5',val('best5')); add('damper',fo('damper')); add('link_pos',norm(F.link_pos,c.link_pos)==='flat'?fo('link_pos'):''); add('link_angle',fo('link_angle')); add('shock_pos',val('shock_pos'));
    add('servo_top',val('servo_top')); if(norm(F.s_spring,c.s_spring)==='other'&&c.s_spring_o) add('s_spring',String(c.s_spring_o).trim());
    const wp=['w_chassis','w_batt','w_body'].filter(k=>num(c[k])!=null); if(wp.length) ex.push(wp.map(k=>T(F[k].l)+' '+nf(num(c[k]))+' g').join(' + '));
    const lines=[], wrap=(s,max)=>{String(s).split('\n').forEach(p=>{let cur=''; p.split(/\s+/).forEach(w=>{if((cur+' '+w).trim().length>max){if(cur) lines.push(cur); cur=w;} else cur=(cur+' '+w).trim();}); lines.push(cur);});};

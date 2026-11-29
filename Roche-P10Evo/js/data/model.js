@@ -125,7 +125,7 @@ const SECTIONS=[
    more:'More rebound: pod is pushed down more — more on-power traction and stability.',
    less:'Less rebound: freer pod movement — more responsive.'},
   {id:'c_length',l:'Length',t:'num',unit:'mm',step:.1,src:'manual',ref:13,info:'Shock length sets the rear droop (twist the ball end). Kit: 74 mm. Record the resulting droop in the Droop field — that is where the effect is counted.'},
-  {id:'shock_pos',l:'Shock position (14 steps)',t:'num',unit:'step',step:1,info:'14-step centre shock mount position on the top plate (manual p.14). The manual gives no handling note.'},
+  {id:'shock_pos',l:'Shock front mount (14 steps)',t:'num',unit:'step',step:1,info:'14-step centre shock front mount position on the graphite top plate (manual p.14). The manual gives no handling note. The rear mount is the Upper pod plate setting.'},
   {id:'sh_fr',l:'Shock spacer FR',t:'num',unit:'mm',step:.5,info:'Centre shock mount spacer (front). Recorded only.'},
   {id:'sh_rr',l:'Shock spacer RR',t:'num',unit:'mm',step:.5,info:'Centre shock mount spacer (rear). Recorded only.'}
  ]},
