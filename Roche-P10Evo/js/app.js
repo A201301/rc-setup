@@ -99,10 +99,13 @@ function analyse(f,b,c){
 
 /* ---------- rendering the form ---------- */
 const main=$('#main');
-let collapsed=new Set(LS.get('p10wevo2.collapsed',[]));
-function setCollapsed(id,on,save=true){const c=$('#sec-'+id); if(!c) return; on?collapsed.add(id):collapsed.delete(id);
+/* The page always opens with every section expanded and every diagram shown; folding only lasts
+   for the visit. Drop the fold state older versions saved in the browser. */
+['p10wevo2.collapsed','p10wevo2.figsOpen'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+let collapsed=new Set();
+function setCollapsed(id,on,label=true){const c=$('#sec-'+id); if(!c) return; on?collapsed.add(id):collapsed.delete(id);
   c.classList.toggle('collapsed',on); c.querySelector('header').setAttribute('aria-expanded',String(!on)); relayout();
-  if(save){LS.set('p10wevo2.collapsed',[...collapsed]); cardsLabel();}}
+  if(label) cardsLabel();}
 const cardsLabel=()=>{const b=$('#bCards .mt'); if(b) b.textContent=collapsed.size<SECTIONS.length?L('Fold all sections','Replier toutes les sections'):L('Expand all sections','Déplier toutes les sections');};
 function renderForm(){ main.innerHTML='';
 SECTIONS.forEach(s=>{
@@ -603,13 +606,13 @@ function applyTheme(){if(th==='auto') document.documentElement.removeAttribute('
 const themeName=()=>({auto:L('auto','auto'),light:L('light','clair'),dark:L('dark','sombre')})[th];
 $('#bTheme').onclick=()=>{th=themes[(themes.indexOf(th)+1)%3]; LS.set(TH,th); applyTheme(); toast(L('Theme: ','Thème : ')+themeName());};
 applyTheme();
-/* diagrams: folded by default; the menu item expands or folds them all */
-let figsOpen=LS.get('p10wevo2.figsOpen',false);
+/* diagrams: shown on every page load; the menu item expands or folds them all for this visit */
+let figsOpen=true;
 const figsLabel=()=>{$('#bFigs .mt').textContent=figsOpen?L('Fold all diagrams','Replier tous les schémas'):L('Expand all diagrams','Déplier tous les schémas');};
 $('#bCards').onclick=()=>{const fold=collapsed.size<SECTIONS.length; SECTIONS.forEach(x=>setCollapsed(x.id,fold,false));
-  LS.set('p10wevo2.collapsed',[...collapsed]); cardsLabel(); trackSection();
+  cardsLabel(); trackSection();
   toast(fold?L('All sections folded','Toutes les sections repliées'):L('All sections expanded','Toutes les sections dépliées'));};
-$('#bFigs').onclick=()=>{figsOpen=!figsOpen; LS.set('p10wevo2.figsOpen',figsOpen); document.querySelectorAll('details.figd').forEach(d=>d.open=figsOpen); figsLabel();
+$('#bFigs').onclick=()=>{figsOpen=!figsOpen; document.querySelectorAll('details.figd').forEach(d=>d.open=figsOpen); figsLabel();
   toast(figsOpen?L('All diagrams expanded','Tous les schémas dépliés'):L('All diagrams folded','Tous les schémas repliés'));};
 
 /* overflow menu */
