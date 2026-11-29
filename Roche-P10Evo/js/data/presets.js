@@ -41,7 +41,7 @@ const PAT_MRTE={
   r_area:[true,true,true,true,true,true,true,true],r_add:'Mighty Noir',r_time:'30',motor:'4,5',timing:'35',spur:'81',
   pinion:'15',body:'Mirage 0,5mm',r_dia:'54',batt:'Ip shorty 6400',date:'2026-10-11',air:'17.4',ttemp:'21.5',
   f_dia:'53',esc:'HW xr10 Gen2',esc_boost:'10',esc_turbo:'40',droop:'1.5',diff:'1',r_rh:'6',pb_fr:'0',h_spacer:'0',
-  w_spacer:'',kp_above:'2.0',kp_below:'5.0',sh_fr:'1.0',shock_pos:'2',shim_other:'0',sh_rr:'5.0'};
+  w_spacer:'0',kp_above:'2.0',kp_below:'5.0',sh_fr:'1.0',shock_pos:'2',shim_other:'0',sh_rr:'5.0'};
 const PRESETS=[
   {name:KIT_NAME,data:KIT},
   {name:'Ollie Payne – Eastbourne (P10 sheet)',data:OLLIE},
