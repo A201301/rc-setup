@@ -561,6 +561,37 @@ function renderLib(){const lib=LS.get(LIB,[]), ul=$('#libList'); ul.innerHTML=''
     ul.append(li);});}
 $('#bLib').onclick=()=>{renderLib(); $('#libName').value=[state.cur.track,state.cur.date].filter(Boolean).join(' – '); $('#dLib').showModal();};
 $('#dClose').onclick=()=>$('#dLib').close();
+
+/* help */
+function helpHTML(){const b=(en,fr)=>'<b>'+L(en,fr)+'</b>';
+  return [
+  '<h3>'+L('1. Baseline and live effect','1. Référence et effet en direct')+'</h3>',
+  '<p>'+L('The <b>baseline</b> is the setup you compare against (shown under the title, by default the kit initial setting). Change any setting: the <b>Live effect</b> panel shows how the car should react compared with the baseline, and <b>Where you changed things</b> highlights the areas touched (click an area to jump to it).',
+          'La <b>référence</b> est le setup auquel on se compare (affichée sous le titre ; par défaut, le réglage d\'origine du kit). Modifiez un réglage : le panneau <b>Effet en direct</b> montre comment la voiture devrait réagir par rapport à la référence, et <b>Zones modifiées</b> indique les zones touchées (cliquez sur une zone pour y aller).')+'</p>',
+  '<ul><li>'+b('Set as baseline','Définir comme référence')+L(': the current setup becomes the new reference.',' : le setup actuel devient la nouvelle référence.')+'</li>',
+  '<li>'+b('••• → Revert to baseline','••• → Revenir à la référence')+L(': cancels all changes.',' : annule toutes les modifications.')+'</li>',
+  '<li>'+b('••• → Blank sheet','••• → Fiche vierge')+L(': clears every field (the baseline is kept).',' : vide tous les champs (la référence est conservée).')+'</li></ul>',
+  '<h3>'+L('2. Understand a setting','2. Comprendre un réglage')+'</h3>',
+  '<ul><li>'+L('Hover or tap a setting: the <b>Field guide</b> explains what it does and what more / less changes.','Survolez ou touchez un réglage : le <b>Guide du réglage</b> explique ce qu\'il fait et l\'effet de plus / moins.')+'</li>',
+  '<li>'+L('<b>Manual</b> = effect given by the Roche manual; <b>General</b> = general pan-car rule.','<b>Manuel</b> = effet donné par le manuel Roche ; <b>Général</b> = règle générale de pan-car.')+'</li>',
+  '<li>'+L('<b>Diagram · Manual p.</b> opens the manual drawing (click it to zoom).','<b>Schéma · Manuel p.</b> ouvre le dessin du manuel (cliquez pour zoomer).')+'</li>',
+  '<li>'+L('The sheet button next to a setting shows where it goes on the Roche setup sheet.','Le bouton fiche à côté d\'un réglage montre où il s\'écrit sur la fiche Roche.')+'</li>',
+  '<li>'+L('Pick the track <b>traction</b>: the manual\'s tips for that traction appear in the right panel.','Choisissez l\'<b>adhérence</b> de la piste : les conseils du manuel pour cette adhérence s\'affichent dans le panneau de droite.')+'</li></ul>',
+  '<h3>'+L('3. Save and share','3. Enregistrer et partager')+'</h3>',
+  '<ul><li>'+b('Setups…','Setups…')+L(': name the setup and press <b>Save current</b>. Built-in setups (kit, Ollie Payne…) can be loaded or used as baseline.',' : nommez le setup puis <b>Enregistrer l\'actuel</b>. Les setups intégrés (kit, Ollie Payne…) peuvent être chargés ou pris comme référence.')+'</li>',
+  '<li>'+b('••• → Export…','••• → Exporter…')+L(': downloads the setup as a .json file — send it to a friend.',' : télécharge le setup en fichier .json — envoyez-le à un copain.')+'</li>',
+  '<li>'+b('••• → Import…','••• → Importer…')+L(': opens a .json file received from someone.',' : ouvre un fichier .json reçu de quelqu\'un.')+'</li></ul>',
+  '<h3>'+L('4. Roche setup sheet','4. Fiche de réglage Roche')+'</h3>',
+  '<p>'+L('<b>••• → Roche setup sheet</b> shows the official sheet filled in with your values. Click a box to go to its setting. <b>Print</b> prints it, <b>Download</b> saves it as a file you can open anywhere. Values without a box on the sheet are written in the MEMO area.',
+          '<b>••• → Fiche de réglage Roche</b> affiche la fiche officielle remplie avec vos valeurs. Cliquez sur une case pour aller au réglage. <b>Imprimer</b> l\'imprime, <b>Télécharger</b> l\'enregistre dans un fichier lisible partout. Les valeurs sans case sur la fiche sont écrites dans la zone MEMO.')+'</p>',
+  '<h3>'+L('5. Display','5. Affichage')+'</h3>',
+  '<p>'+L('The bar under the header jumps to a section. The ••• menu folds or expands sections and diagrams, switches language (English / Français) and theme (auto / light / dark).',
+          'La barre sous l\'en-tête mène à une section. Le menu ••• replie ou déplie les sections et les schémas, change la langue (English / Français) et le thème (auto / clair / sombre).')+'</p>',
+  '<p class="note">'+L('Everything is stored in this browser only: nothing is sent to a server. Clearing the browser data erases your setups — use Export to keep a copy.',
+          'Tout est enregistré dans ce navigateur uniquement : rien n\'est envoyé sur un serveur. Effacer les données du navigateur supprime vos setups — utilisez Exporter pour en garder une copie.')+'</p>'
+  ].join('');}
+$('#bHelp').onclick=()=>{$('#helpT').textContent=L('Help','Aide'); $('#helpX').textContent=L('Close','Fermer'); $('#helpBody').innerHTML=helpHTML(); $('#helpBody').scrollTop=0; $('#dHelp').showModal();};
+$('#helpX').onclick=()=>$('#dHelp').close();
 $('#libSave').onclick=async()=>{const nm=$('#libName').value.trim()||'Setup '+new Date().toLocaleString(lang); const lib=LS.get(LIB,[]);
   const ex=lib.findIndex(s=>s.name===nm); const entry={name:nm,at:Date.now(),data:clone(state.cur)};
   if(ex>=0){if(!await ask({title:L('Overwrite "','Remplacer « ')+nm+L('"?',' » ?'),ok:L('Overwrite','Remplacer')})) return; lib[ex]=entry;} else lib.unshift(entry);

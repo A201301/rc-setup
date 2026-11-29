@@ -287,6 +287,14 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .dh h2{font-size:15px}
 .dh button{margin-left:auto}
 .db{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+#dHelp{width:min(620px,calc(100vw - 32px))}
+.hlp{max-height:min(70vh,640px);overflow:auto;gap:4px;font-size:13px;line-height:1.5}
+.hlp h3{margin:10px 0 2px;font-size:13px;font-weight:750;color:var(--accent)}
+.hlp h3:first-child{margin-top:0}
+.hlp p,.hlp ul,.hlp ol{margin:0}
+.hlp ul,.hlp ol{padding-left:20px}
+.hlp li{margin:2px 0}
+.hlp .note{margin-top:8px}
 .row{display:flex;gap:8px}
 .lib{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}
 .lib li{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;flex-wrap:wrap}
