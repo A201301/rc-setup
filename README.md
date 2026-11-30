@@ -48,6 +48,7 @@ Roche-P10Evo/
 │   ├── i18n/fr.js          traduction française
 │   └── app.js              logique de la page
 ├── svg/                    fiche Roche et schémas du manuel
+├── img/top-view.jpg        vue de dessus du manuel (aide-mémoire)
 └── doc/                    manuel et fiche vierge en PDF (non publiés, ignorés par Git)
 ```
 

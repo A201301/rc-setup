@@ -78,12 +78,10 @@ a:focus-visible,button:focus-visible,.pin:focus-visible{outline:2px solid var(--
 
 /* car */
 .car{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px 8px 4px}
-.car svg{display:block;width:100%;height:auto;border-radius:6px}
-.car .bgw,.car .cv{fill:#fff}
-.car .draw{filter:grayscale(1) contrast(1.05)}
+.car svg{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
 .pin{cursor:pointer}
-.pin circle{fill:var(--accent);stroke:#fff;stroke-width:1.3}
-.pin text{fill:var(--accent-ink);font-size:8.5px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin circle{fill:var(--accent);stroke:#fff;stroke-width:5}
+.pin text{fill:var(--accent-ink);font-size:34px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .pin.hl circle{fill:var(--ink)}
 .pin.hl text{fill:var(--surface)}
 .cap{color:var(--muted);font-size:11px;text-align:center;padding:2px 0 4px}
@@ -223,38 +221,36 @@ a:focus-visible,button:focus-visible,.pin:focus-visible{outline:2px solid var(--
   <section class="center">
     <h2>Châssis</h2>
     <figure class="car">
-      <svg viewBox="212 470 350 228" role="img" aria-label="Vue de dessus de la Roche P10W EVO2 tirée de la fiche de réglage Roche, avant à gauche, avec les repères numérotés des réglages">
-        <rect class="bgw" x="212" y="470" width="350" height="228"/>
-        <image class="draw" href="svg/sheet.svg" x="0" y="0" width="595.28" height="841.89"/>
-        <g><rect class="cv" x="211.5" y="558.5" width="52" height="37"/><rect class="cv" x="533.5" y="558.5" width="45" height="37"/><rect class="cv" x="233.5" y="616.5" width="52" height="30"/><rect class="cv" x="318.5" y="619.5" width="50" height="20"/><rect class="cv" x="291.5" y="657.5" width="48" height="18"/><rect class="cv" x="410.5" y="592.5" width="51" height="25"/><rect class="cv" x="406.5" y="642.5" width="48" height="18"/><rect class="cv" x="406.5" y="661.5" width="53" height="30"/><rect class="cv" x="412.5" y="463.5" width="59" height="47"/><rect class="cv" x="343.5" y="463.5" width="54" height="18"/></g>
-        <g class="pin" data-n="1"><circle cx="268" cy="528" r="7"/><text x="268" y="528">1</text></g>
-        <g class="pin" data-n="2"><circle cx="290" cy="540" r="7"/><text x="290" y="540">2</text></g>
-        <g class="pin" data-n="3"><circle cx="283" cy="508" r="7"/><text x="283" y="508">3</text></g>
-        <g class="pin" data-n="4"><circle cx="262" cy="560" r="7"/><text x="262" y="560">4</text></g>
-        <g class="pin" data-n="5"><circle cx="300" cy="662" r="7"/><text x="300" y="662">5</text></g>
-        <g class="pin" data-n="6"><circle cx="283" cy="648" r="7"/><text x="283" y="648">6</text></g>
-        <g class="pin" data-n="7"><circle cx="268" cy="632" r="7"/><text x="268" y="632">7</text></g>
-        <g class="pin" data-n="8"><circle cx="299" cy="575" r="7"/><text x="299" y="575">8</text></g>
-        <g class="pin" data-n="9"><circle cx="262" cy="590" r="7"/><text x="262" y="590">9</text></g>
-        <g class="pin" data-n="10"><circle cx="234" cy="545" r="7"/><text x="234" y="545">10</text></g>
-        <g class="pin" data-n="11"><circle cx="300" cy="612" r="7"/><text x="300" y="612">11</text></g>
-        <g class="pin" data-n="12"><circle cx="431" cy="545" r="7"/><text x="431" y="545">12</text></g>
-        <g class="pin" data-n="13"><circle cx="395" cy="600" r="7"/><text x="395" y="600">13</text></g>
-        <g class="pin" data-n="14"><circle cx="468" cy="602" r="7"/><text x="468" y="602">14</text></g>
-        <g class="pin" data-n="15"><circle cx="320" cy="650" r="7"/><text x="320" y="650">15</text></g>
-        <g class="pin" data-n="16"><circle cx="443" cy="580" r="7"/><text x="443" y="580">16</text></g>
-        <g class="pin" data-n="17"><circle cx="476" cy="625" r="7"/><text x="476" y="625">17</text></g>
-        <g class="pin" data-n="18"><circle cx="419" cy="633" r="7"/><text x="419" y="633">18</text></g>
-        <g class="pin" data-n="19"><circle cx="500" cy="560" r="7"/><text x="500" y="560">19</text></g>
-        <g class="pin" data-n="20"><circle cx="482" cy="580" r="7"/><text x="482" y="580">20</text></g>
-        <g class="pin" data-n="21"><circle cx="548" cy="582" r="7"/><text x="548" y="582">21</text></g>
-        <g class="pin" data-n="22"><circle cx="460" cy="560" r="7"/><text x="460" y="560">22</text></g>
-        <g class="pin" data-n="23"><circle cx="522" cy="546" r="7"/><text x="522" y="546">23</text></g>
-        <g class="pin" data-n="24"><circle cx="280" cy="491" r="7"/><text x="280" y="491">24</text></g>
-        <g class="pin" data-n="25"><circle cx="530" cy="498" r="7"/><text x="530" y="498">25</text></g>
-        <g class="pin" data-n="26"><circle cx="508" cy="610" r="7"/><text x="508" y="610">26</text></g>
+      <svg viewBox="0 0 1693 1089" role="img" aria-label="Vue de dessus de la Roche P10W EVO2 tirée du manuel Roche, avant à gauche, avec les repères numérotés des réglages">
+        <image href="img/top-view.jpg" x="0" y="0" width="1693" height="1089"/>
+        <g class="pin" data-n="1"><circle cx="310" cy="290" r="30"/><text x="310" y="290">1</text></g>
+        <g class="pin" data-n="2"><circle cx="235" cy="350" r="30"/><text x="235" y="350">2</text></g>
+        <g class="pin" data-n="3"><circle cx="335" cy="225" r="30"/><text x="335" y="225">3</text></g>
+        <g class="pin" data-n="4"><circle cx="200" cy="430" r="30"/><text x="200" y="430">4</text></g>
+        <g class="pin" data-n="5"><circle cx="420" cy="900" r="30"/><text x="420" y="900">5</text></g>
+        <g class="pin" data-n="6"><circle cx="335" cy="860" r="30"/><text x="335" y="860">6</text></g>
+        <g class="pin" data-n="7"><circle cx="300" cy="770" r="30"/><text x="300" y="770">7</text></g>
+        <g class="pin" data-n="8"><circle cx="415" cy="660" r="30"/><text x="415" y="660">8</text></g>
+        <g class="pin" data-n="9"><circle cx="200" cy="650" r="30"/><text x="200" y="650">9</text></g>
+        <g class="pin" data-n="10"><circle cx="500" cy="985" r="30"/><text x="500" y="985">10</text></g>
+        <g class="pin" data-n="11"><circle cx="290" cy="545" r="30"/><text x="290" y="545">11</text></g>
+        <g class="pin" data-n="12"><circle cx="855" cy="345" r="30"/><text x="855" y="345">12</text></g>
+        <g class="pin" data-n="13"><circle cx="1140" cy="680" r="30"/><text x="1140" y="680">13</text></g>
+        <g class="pin" data-n="14"><circle cx="950" cy="300" r="30"/><text x="950" y="300">14</text></g>
+        <g class="pin" data-n="15"><circle cx="230" cy="740" r="30"/><text x="230" y="740">15</text></g>
+        <g class="pin" data-n="16"><circle cx="1090" cy="545" r="30"/><text x="1090" y="545">16</text></g>
+        <g class="pin" data-n="17"><circle cx="1300" cy="720" r="30"/><text x="1300" y="720">17</text></g>
+        <g class="pin" data-n="18"><circle cx="1370" cy="300" r="30"/><text x="1370" y="300">18</text></g>
+        <g class="pin" data-n="19"><circle cx="1450" cy="440" r="30"/><text x="1450" y="440">19</text></g>
+        <g class="pin" data-n="20"><circle cx="1240" cy="545" r="30"/><text x="1240" y="545">20</text></g>
+        <g class="pin" data-n="21"><circle cx="1610" cy="600" r="30"/><text x="1610" y="600">21</text></g>
+        <g class="pin" data-n="22"><circle cx="1180" cy="440" r="30"/><text x="1180" y="440">22</text></g>
+        <g class="pin" data-n="23"><circle cx="1530" cy="370" r="30"/><text x="1530" y="370">23</text></g>
+        <g class="pin" data-n="24"><circle cx="330" cy="100" r="30"/><text x="330" y="100">24</text></g>
+        <g class="pin" data-n="25"><circle cx="1550" cy="130" r="30"/><text x="1550" y="130">25</text></g>
+        <g class="pin" data-n="26"><circle cx="1450" cy="680" r="30"/><text x="1450" y="680">26</text></g>
       </svg>
-      <figcaption class="cap">Vue de dessus de la fiche de réglage Roche, avant à gauche. Survolez un repère ou un encadré pour les relier.</figcaption>
+      <figcaption class="cap">Vue de dessus du manuel Roche (p.17), avant à gauche. Survolez un repère ou un encadré pour les relier.</figcaption>
     </figure>
 
     <div class="grid2">
