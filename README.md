@@ -1,6 +1,6 @@
 # RC Setup
 
-Outils de réglage pour voitures RC, faits par des pilotes pour des pilotes.
+Outils de réglage pour voitures RC.
 
 ## Roche Rapide P10W EVO2
 
