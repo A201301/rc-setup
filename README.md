@@ -16,6 +16,7 @@ Fonctionne sur ordinateur et sur téléphone, sans rien installer.
 - **Effet en direct** : chaque modification par rapport à la référence montre son effet sur le comportement (inscription, milieu de virage, sortie, motricité, stabilité, réactivité). Les effets marqués « Manuel » viennent du manuel Roche, les autres sont des règles générales de pan-car.
 - **Schémas du manuel** pour chaque réglage concerné, avec la page du manuel.
 - **Fiche Roche officielle** remplie automatiquement, à imprimer ou à télécharger.
+- **Aide-mémoire** ([`cheatsheet.html`](https://a201301.github.io/rc-setup/Roche-P10Evo/cheatsheet.html)) : l'effet de chaque réglage sur une seule page, avec la voiture vue de dessus, à imprimer en A4.
 - **Setups intégrés** : réglage d'origine du kit, Ollie Payne (Eastbourne), Pat Ghee (MRTE).
 - **Rapport final et développement** calculés à partir du pignon, de la couronne et du diamètre des pneus.
 - Français / anglais, thème clair / sombre.
@@ -36,6 +37,7 @@ Pour qu'un setup apparaisse chez tout le monde dans **Setups…**, il faut l'ajo
 index.html                  page d'accueil (même contenu que ce README)
 Roche-P10Evo/
 ├── p10w-evo2-setup.html    la page (structure seule)
+├── cheatsheet.html         aide-mémoire des réglages (page autonome)
 ├── css/style.css           styles
 ├── js/
 │   ├── data/

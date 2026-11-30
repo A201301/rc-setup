@@ -60,8 +60,11 @@ main{max-width:820px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-dire
 .car img{width:64px;height:64px;grid-row:span 2}
 .car h2{font-size:21px;font-weight:800;margin:0}
 .car .sub{color:var(--muted);margin:0}
-.cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:650;border-radius:10px;padding:11px 18px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);text-decoration:none;font-weight:650;border-radius:10px;padding:11px 18px}
 .cta:hover{filter:brightness(1.07)}
+.cta.alt{background:var(--surface);color:var(--accent)}
+.cta.alt:hover{filter:none;background:var(--accent-soft)}
 .note{color:var(--muted);font-size:13.5px}
 .feat{margin-top:12px}
 
@@ -92,7 +95,10 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font
       <h2>Roche Rapide P10W EVO2</h2>
       <p class="sub">Fiche de réglage interactive pour la Roche P10W EVO2 (pan-car 1/10).</p>
     </div>
-    <a class="cta" href="Roche-P10Evo/p10w-evo2-setup.html">Ouvrir la fiche de réglage →</a>
+    <div class="ctas">
+      <a class="cta" href="Roche-P10Evo/p10w-evo2-setup.html">Ouvrir la fiche de réglage →</a>
+      <a class="cta alt" href="Roche-P10Evo/cheatsheet.html">Aide-mémoire des réglages</a>
+    </div>
     <p class="note">Fonctionne sur ordinateur et sur téléphone, sans rien installer.</p>
 
     <h3 class="feat">Ce que fait la page</h3>
@@ -101,6 +107,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font
       <li><strong>Effet en direct</strong> : chaque modification par rapport à la référence montre son effet sur le comportement (inscription, milieu de virage, sortie, motricité, stabilité, réactivité). Les effets marqués « Manuel » viennent du manuel Roche, les autres sont des règles générales de pan-car.</li>
       <li><strong>Schémas du manuel</strong> pour chaque réglage concerné, avec la page du manuel.</li>
       <li><strong>Fiche Roche officielle</strong> remplie automatiquement, à imprimer ou à télécharger.</li>
+      <li><strong>Aide-mémoire</strong> : l'effet de chaque réglage sur une seule page, avec la voiture vue de dessus, à imprimer en A4.</li>
       <li><strong>Setups intégrés</strong> : réglage d'origine du kit, Ollie Payne (Eastbourne), Pat Ghee (MRTE).</li>
       <li><strong>Rapport final et développement</strong> calculés à partir du pignon, de la couronne et du diamètre des pneus.</li>
       <li>Français / anglais, thème clair / sombre.</li>

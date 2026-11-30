@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aide-mémoire de réglage — Roche P10W EVO2</title>
+<meta name="description" content="Aide-mémoire de réglage pour la Roche Rapide P10W EVO2 : l'effet de chaque réglage sur le comportement, sur une seule page à imprimer.">
+<link rel="icon" type="image/svg+xml" href="svg/favicon.svg">
+<script>
+/* Same theme choice as the setup page (auto / light / dark). */
+try{const t=JSON.parse(localStorage.getItem('p10wevo2.theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#e9ecf0; --surface:#ffffff; --surface2:#f1f3f6; --ink:#14171c; --muted:#5f6874; --line:#dde1e7;
+  --accent:#cf1f2b; --accent-soft:rgba(207,31,43,.09); --accent-ink:#ffffff;
+  --pos:#0e8a69; --neg:#c2410c;
+  --car-body:#e6e9ee; --car-zone:#c9ced6; --car-line:#8a929d; --tyre:#2b3038;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08090c; --surface:#181b22; --surface2:#20242d; --ink:#e9ecf1; --muted:#9aa3af; --line:#2b3039;
+    --accent:#ff4d57; --accent-soft:rgba(255,77,87,.13); --accent-ink:#14171c;
+    --pos:#34d3a6; --neg:#fb8a4c;
+    --car-body:#232831; --car-zone:#353c47; --car-line:#6b7480; --tyre:#5a626e;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08090c; --surface:#181b22; --surface2:#20242d; --ink:#e9ecf1; --muted:#9aa3af; --line:#2b3039;
+  --accent:#ff4d57; --accent-soft:rgba(255,77,87,.13); --accent-ink:#14171c;
+  --pos:#34d3a6; --neg:#fb8a4c;
+  --car-body:#232831; --car-zone:#353c47; --car-line:#6b7480; --tyre:#5a626e;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,.pin:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* top bar, same look as the setup page */
+.top{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1640px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top h1{font-size:17px;letter-spacing:.02em;font-weight:800;margin-right:auto}
+.top h1 b{color:var(--accent)}
+.top h1 span{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0;margin-left:8px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13px;color:inherit;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+
+/* sheet layout: front | centre | rear */
+.sheet{max-width:1640px;margin:0 auto;padding:16px;display:grid;grid-template-columns:2fr 1.85fr 2fr;gap:14px;align-items:start}
+.zone h2,.center h2{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.zone h2::after,.center h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+.cols{columns:2;column-gap:10px}
+.cols .b{break-inside:avoid;margin-bottom:10px}
+.center{display:flex;flex-direction:column;gap:10px}
+.center .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* setting box */
+.b{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.b h3{display:flex;align-items:center;gap:7px;padding:6px 9px;background:var(--surface2);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:750}
+.n{flex:none;display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:800;font-style:normal}
+.src{margin-left:auto;flex:none;font-size:10px;font-weight:650;border-radius:999px;padding:1px 7px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.src.m{border-color:var(--accent);color:var(--accent)}
+.rows{padding:6px 9px 7px;display:flex;flex-direction:column;gap:3px}
+.r{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:baseline}
+.k{font-weight:800;font-size:11px;min-width:17px;text-align:center;border-radius:4px;padding:0 4px;line-height:16px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.k.p{color:var(--pos);border-color:color-mix(in srgb,var(--pos) 45%,transparent)}
+.k.m{color:var(--neg);border-color:color-mix(in srgb,var(--neg) 45%,transparent)}
+.kit{color:var(--muted);font-size:11px;padding-top:2px}
+.kit b{color:var(--ink);font-weight:600}
+.b.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow)}
+
+/* car */
+.car{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px 8px 4px}
+.car svg{display:block;width:100%;height:auto}
+.car .body{fill:var(--car-body);stroke:var(--car-line);stroke-width:1.5}
+.car .part{fill:var(--car-zone);stroke:var(--car-line);stroke-width:1.5}
+.car .tyre{fill:var(--tyre)}
+.car .ln{stroke:var(--car-line);stroke-width:3;stroke-linecap:round;fill:none}
+.car .dash{fill:none;stroke:var(--car-line);stroke-width:1.5;stroke-dasharray:5 4}
+.car .lbl{fill:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em}
+.car .dim{stroke:var(--muted);stroke-width:1;fill:none}
+.pin{cursor:pointer}
+.pin circle{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.pin text{fill:var(--accent-ink);font-size:12.5px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin.hl circle{fill:var(--ink)}
+.pin.hl text{fill:var(--surface)}
+.cap{color:var(--muted);font-size:11px;text-align:center;padding:2px 0 4px}
+
+/* legend and symptom table */
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:8px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--muted);align-items:center}
+.legend > span{display:inline-flex;align-items:center;gap:5px}
+.legend .src{margin:0}
+.sym{width:100%;border-collapse:collapse;font-size:12px}
+.sym th{text-align:left;font-weight:700;padding:5px 8px 5px 0;vertical-align:top;width:36%}
+.sym td{padding:5px 0;vertical-align:top}
+.sym tr+tr th,.sym tr+tr td{border-top:1px solid var(--line)}
+.sym .n{width:16px;height:16px;font-size:9.5px;vertical-align:-3px;margin-right:1px}
+.foot{max-width:1640px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:11.5px}
+
+@media (max-width:1180px){
+  .sheet{grid-template-columns:1fr 1fr}
+  .center{grid-column:1 / -1;order:-1;display:grid;grid-template-columns:1.3fr 1fr;align-items:start}
+  .center > h2{grid-column:1 / -1}
+  .cols{columns:1}
+}
+@media (max-width:720px){
+  .sheet{grid-template-columns:1fr;padding:10px}
+  .center{display:flex}
+  .center .grid2{grid-template-columns:1fr}
+  .top h1 span{display:none}
+}
+
+/* print: one A4 landscape page, light colours */
+@page{size:A4 landscape;margin:6mm}
+@media print{
+  :root,:root[data-theme]{--bg:#fff;--surface:#fff;--surface2:#f1f3f6;--ink:#14171c;--muted:#4b535e;--line:#c9ced6;
+    --accent:#cf1f2b;--accent-soft:transparent;--accent-ink:#fff;--pos:#0e8a69;--neg:#c2410c;
+    --car-body:#eef0f3;--car-zone:#d5d9df;--car-line:#7a828d;--tyre:#2b3038;--shadow:none;color-scheme:light}
+  html,body{background:#fff;font-size:6.6pt;line-height:1.28;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.noprint{display:none}
+  .sheet{max-width:none;padding:0;gap:2.2mm;grid-template-columns:2fr 2.05fr 2fr}
+  .center{grid-column:auto;order:0;display:flex}
+  .cols{columns:2;column-gap:2mm}
+  .cols .b{margin-bottom:1.6mm}
+  .center,.center .grid2{gap:1.6mm}
+  .center .grid2{grid-template-columns:1fr 1fr}
+  .b,.car,.box{border-radius:4px}
+  .b h3{font-size:7.2pt;padding:.7mm 1.6mm}
+  .rows{padding:.9mm 1.6mm 1.1mm;gap:.45mm}
+  .k{font-size:6.4pt;line-height:1.35;min-width:3.2mm}
+  .kit{font-size:6.2pt;padding-top:0}
+  .n{width:3.6mm;height:3.6mm;font-size:6pt}
+  .src{font-size:5.8pt;padding:0 1.4mm}
+  .zone h2,.center h2{font-size:6.4pt;margin-bottom:1.2mm}
+  .car{padding:1mm}
+  .cap,.legend{font-size:6.2pt}
+  .cap{display:none}
+  .sym{font-size:6.3pt}
+  .sym th{width:30%}
+  .legend{gap:.6mm 3mm}
+  .sym th,.sym td{padding:.6mm .8mm .6mm 0}
+  .sym .n{width:3mm;height:3mm;font-size:5.4pt}
+  .box{padding:1.2mm 1.8mm}
+  .foot{max-width:none;padding:1mm 0 0;font-size:5.8pt}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <h1>Roche P10W <b>EVO2</b> · Aide-mémoire <span>L'effet de chaque réglage, sur une page</span></h1>
+    <a class="btn" href="../index.html">Accueil</a>
+    <a class="btn" href="p10w-evo2-setup.html">Fiche de réglage</a>
+    <button class="btn primary" type="button" onclick="print()">Imprimer</button>
+  </div>
+</header>
+
+<main class="sheet">
+
+  <!-- ================= FRONT ================= -->
+  <section class="zone">
+    <h2>Avant</h2>
+    <div class="cols">
+      <article class="b" data-n="1"><h3><i class="n">1</i>Chasse<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Entrée plus douce, plus de direction en sortie, plus stable en ligne droite.</span></div>
+        <div class="r"><span class="k m">−</span><span>Entrée plus vive et agressive, moins de direction en sortie.</span></div>
+        <p class="kit">Cale plus fine = plus de chasse · kit <b>0,8 mm</b></p></div></article>
+
+      <article class="b" data-n="2"><h3><i class="n">2</i>Chasse réactive<span class="src m">Manuel p.8</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de direction en entrée, moins en milieu de virage.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus constant dans le virage, moins de mordant en entrée.</span></div>
+        <p class="kit">0° / 5° / 10° · kit <b>5°</b></p></div></article>
+
+      <article class="b" data-n="3"><h3><i class="n">3</i>Ressort avant<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus dur : réponse plus rapide, moins de direction en milieu de virage. Piste lisse, forte adhérence.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus souple : plus de grip avant en milieu de virage, réponse plus lente. Piste bosselée, faible adhérence.</span></div>
+        <p class="kit">Soft / Medium / Hard · kit <b>Medium</b></p></div></article>
+
+      <article class="b" data-n="4"><h3><i class="n">4</i>Centre de roulis avant<span class="src m">Manuel p.9</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Ajouter une cale : plus de direction initiale, virage plus rapide.</span></div>
+        <div class="r"><span class="k m">−</span><span>Retirer une cale : direction initiale réduite, virage plus doux.</span></div>
+        <p class="kit">Cales 0,5 mm sous le support de bras sup. · kit <b>1 cale</b></p></div></article>
+
+      <article class="b" data-n="5"><h3><i class="n">5</i>Ackermann<span class="src m">Manuel p.8</span></h3><div class="rows">
+        <div class="r"><span class="k">Int.</span><span>Rotule intérieure : réponse de direction vive.</span></div>
+        <div class="r"><span class="k">Ext.</span><span>Rotule extérieure : réponse plus douce.</span></div>
+        <p class="kit">Rotule de fusée · kit <b>extérieure</b></p></div></article>
+
+      <article class="b" data-n="6"><h3><i class="n">6</i>Huile d'amortissement avant<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus épaisse : direction plus lente et douce, plus stable.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus fluide : réponse initiale plus rapide, entrée plus agressive.</span></div>
+        <p class="kit">Huile des pivots de fusée</p></div></article>
+
+      <article class="b" data-n="7"><h3><i class="n">7</i>Carrossage<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus négatif : plus de grip avant en milieu de virage (jusqu'à un certain point), usure plus régulière.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins négatif : moins de grip avant en milieu de virage.</span></div>
+        <p class="kit">Biellette de bras sup. · kit <b>6,7 mm</b></p></div></article>
+
+      <article class="b" data-n="8"><h3><i class="n">8</i>Parallélisme<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Pincement : plus stable, entrée plus calme.</span></div>
+        <div class="r"><span class="k m">−</span><span>Ouverture : entrée plus vive, moins stable en ligne droite.</span></div>
+        <p class="kit">Biellette de direction · kit <b>44,7 mm</b></p></div></article>
+
+      <article class="b" data-n="9"><h3><i class="n">9</i>Garde au sol avant<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus haute : plus de transfert de masse et de grip avant, réponse plus lente.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus basse : réponse plus vive, moins de grip avant sur les bosses.</span></div></div></article>
+
+      <article class="b" data-n="10"><h3><i class="n">10</i>Largeur avant<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de cales : plus stable, un peu moins de direction.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins de cales : plus de direction et d'agilité, moins stable.</span></div></div></article>
+
+      <article class="b" data-n="11"><h3><i class="n">11</i>Renfort de châssis avant<span class="src m">Manuel p.10</span></h3><div class="rows">
+        <div class="r"><span class="k">Monté</span><span>Direction plus réactive.</span></div>
+        <div class="r"><span class="k">Retiré</span><span>Avant plus souple, réponse plus douce.</span></div>
+        <p class="kit">kit <b>monté</b></p></div></article>
+    </div>
+  </section>
+
+  <!-- ================= CENTRE ================= -->
+  <section class="center">
+    <h2>Châssis</h2>
+    <figure class="car">
+      <svg viewBox="0 0 640 320" role="img" aria-label="Roche P10W EVO2 vue de dessus, avant à gauche, avec les repères numérotés des réglages">
+        <!-- front track dimension -->
+        <path class="dim" d="M14 22v276M10 22h8M10 298h8"/>
+        <!-- front arms and steering link -->
+        <path class="part" d="M104 60 L150 108 L150 128 L104 82Z"/>
+        <path class="part" d="M104 260 L150 212 L150 192 L104 238Z"/>
+        <path class="ln" d="M118 246 L196 222"/>
+        <!-- chassis, front bulkhead, braces -->
+        <path class="body" d="M126 112 L150 96 H474 V224 H150 L126 208Z"/>
+        <rect class="part" x="134" y="118" width="38" height="84" rx="4"/>
+        <rect class="part" x="180" y="100" width="9" height="120" rx="2"/>
+        <rect class="part" x="388" y="100" width="9" height="120" rx="2"/>
+        <!-- battery and upper deck -->
+        <rect class="part" x="204" y="120" width="168" height="80" rx="7"/>
+        <text class="lbl" x="288" y="190" text-anchor="middle">LIPO</text>
+        <rect class="dash" x="196" y="148" width="210" height="24" rx="5"/>
+        <!-- centre shock, side shocks, side links, pivot -->
+        <rect class="part" x="402" y="153" width="54" height="14" rx="7"/>
+        <rect class="part" x="420" y="122" width="56" height="11" rx="5.5"/>
+        <rect class="part" x="420" y="187" width="56" height="11" rx="5.5"/>
+        <path class="ln" d="M404 106 L482 110 M404 214 L482 210"/>
+        <circle class="part" cx="470" cy="160" r="8"/>
+        <!-- rear pod, upper pod plate, motor, axle, diff -->
+        <rect class="body" x="480" y="98" width="98" height="124" rx="9"/>
+        <rect class="dash" x="488" y="108" width="54" height="104" rx="5"/>
+        <circle class="part" cx="516" cy="160" r="27"/>
+        <path class="ln" d="M556 22 V298"/>
+        <circle class="part" cx="556" cy="226" r="20"/>
+        <!-- tyres -->
+        <rect class="tyre" x="46" y="24" width="58" height="50" rx="10"/>
+        <rect class="tyre" x="46" y="246" width="58" height="50" rx="10"/>
+        <rect class="tyre" x="512" y="8" width="88" height="66" rx="12"/>
+        <rect class="tyre" x="512" y="246" width="88" height="66" rx="12"/>
+        <text class="lbl" x="214" y="88">◂ AVANT</text>
+        <!-- numbered pins -->
+        <g class="pin" data-n="1"><circle cx="122" cy="88" r="12"/><text x="122" y="88">1</text></g>
+        <g class="pin" data-n="2"><circle cx="153" cy="132" r="12"/><text x="153" y="132">2</text></g>
+        <g class="pin" data-n="3"><circle cx="60" cy="49" r="12"/><text x="60" y="49">3</text></g>
+        <g class="pin" data-n="4"><circle cx="153" cy="160" r="12"/><text x="153" y="160">4</text></g>
+        <g class="pin" data-n="5"><circle cx="90" cy="271" r="12"/><text x="90" y="271">5</text></g>
+        <g class="pin" data-n="6"><circle cx="90" cy="49" r="12"/><text x="90" y="49">6</text></g>
+        <g class="pin" data-n="7"><circle cx="60" cy="271" r="12"/><text x="60" y="271">7</text></g>
+        <g class="pin" data-n="8"><circle cx="158" cy="234" r="12"/><text x="158" y="234">8</text></g>
+        <g class="pin" data-n="9"><circle cx="153" cy="188" r="12"/><text x="153" y="188">9</text></g>
+        <g class="pin" data-n="10"><circle cx="14" cy="160" r="12"/><text x="14" y="160">10</text></g>
+        <g class="pin" data-n="11"><circle cx="184" cy="110" r="12"/><text x="184" y="110">11</text></g>
+        <g class="pin" data-n="12"><circle cx="250" cy="160" r="12"/><text x="250" y="160">12</text></g>
+        <g class="pin" data-n="13"><circle cx="330" cy="135" r="12"/><text x="330" y="135">13</text></g>
+        <g class="pin" data-n="14"><circle cx="392" cy="110" r="12"/><text x="392" y="110">14</text></g>
+        <g class="pin" data-n="15"><circle cx="122" cy="232" r="12"/><text x="122" y="232">15</text></g>
+        <g class="pin" data-n="16"><circle cx="429" cy="160" r="12"/><text x="429" y="160">16</text></g>
+        <g class="pin" data-n="17"><circle cx="448" cy="192" r="12"/><text x="448" y="192">17</text></g>
+        <g class="pin" data-n="18"><circle cx="443" cy="108" r="12"/><text x="443" y="108">18</text></g>
+        <g class="pin" data-n="19"><circle cx="515" cy="118" r="12"/><text x="515" y="118">19</text></g>
+        <g class="pin" data-n="20"><circle cx="470" cy="140" r="12"/><text x="470" y="140">20</text></g>
+        <g class="pin" data-n="21"><circle cx="590" cy="160" r="12"/><text x="590" y="160">21</text></g>
+        <g class="pin" data-n="22"><circle cx="402" cy="138" r="12"/><text x="402" y="138">22</text></g>
+        <g class="pin" data-n="23"><circle cx="556" cy="226" r="12"/><text x="556" y="226">23</text></g>
+        <g class="pin" data-n="24"><circle cx="75" cy="18" r="12"/><text x="75" y="18">24</text></g>
+        <g class="pin" data-n="25"><circle cx="556" cy="41" r="12"/><text x="556" y="41">25</text></g>
+        <g class="pin" data-n="26"><circle cx="516" cy="160" r="12"/><text x="516" y="160">26</text></g>
+      </svg>
+      <figcaption class="cap">Vue de dessus, avant à gauche. Survolez un repère ou un encadré pour les relier.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <article class="b" data-n="12"><h3><i class="n">12</i>Vis de platine sup.<span class="src m">Manuel p.4</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de vis : châssis rigide, réponse vive. Forte adhérence.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins de vis : plus souple, plus de grip. Faible adhérence.</span></div>
+        <p class="kit">Manuel : forte <b>1-2-3-4</b> (kit) · moyenne <b>1-3-4</b> · faible-moyenne <b>3-4</b> · faible : <b>platine retirée</b></p></div></article>
+
+      <article class="b" data-n="13"><h3><i class="n">13</i>Position de la batterie<span class="src m">Manuel p.16</span></h3><div class="rows">
+        <div class="r"><span class="k">Long</span><span>En long, vers l'avant : plus de vitesse en courbe et de direction en entrée. Forte adhérence.</span></div>
+        <div class="r"><span class="k">Travers</span><span>En travers : plus neutre, moins de réactivité. Faible adhérence.</span></div>
+        <p class="kit">kit <b>en long, arrière</b></p></div></article>
+
+      <article class="b" data-n="14"><h3><i class="n">14</i>Renfort de châssis arrière<span class="src m">Manuel p.3</span></h3><div class="rows">
+        <div class="r"><span class="k">Monté</span><span>Stabilité arrière accrue.</span></div>
+        <p class="kit">kit <b>monté</b></p></div></article>
+
+      <article class="b" data-n="15"><h3><i class="n">15</i>Plastiques durs (options)<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k">Dur</span><span>Plus direct et précis, un peu moins de grip.</span></div>
+        <p class="kit">Biellette de pod, bras sup., pivot de bras inf., bloc de chasse · kit <b>standard</b></p></div></article>
+    </div>
+
+    <div class="box">
+      <table class="sym">
+        <tr><th>Pas assez de direction en entrée</th><td><i class="n">1</i> moins de chasse · <i class="n">2</i> plus de chasse réactive · <i class="n">4</i> + cale · <i class="n">5</i> rotule int. · <i class="n">6</i> huile + fluide · <i class="n">8</i> ouverture</td></tr>
+        <tr><th>Sous-vire en milieu de virage</th><td><i class="n">3</i> ressort + souple · <i class="n">7</i> + de carrossage · <i class="n">18</i> biellette vers le haut, angle accru · <i class="n">24</i> + d'additif avant</td></tr>
+        <tr><th>Arrière qui décroche</th><td><i class="n">16</i> amorto central + souple · <i class="n">18</i> biellette vers le bas · <i class="n">20</i> pivot −0,5 · <i class="n">23</i> diff + serré · <i class="n">25</i> + d'additif arrière</td></tr>
+        <tr><th>Nerveux, instable en ligne droite</th><td><i class="n">1</i> + de chasse · <i class="n">6</i> huile + épaisse · <i class="n">8</i> pincement · <i class="n">13</i> batterie en travers · <i class="n">14</i> renfort monté</td></tr>
+        <tr><th>Manque de motricité à l'accélération</th><td><i class="n">16</i> amorto long, + de rebond · <i class="n">19</i> platine en avant · <i class="n">22</i> + de débattement · <i class="n">23</i> diff + serré</td></tr>
+      </table>
+    </div>
+
+    <div class="box legend">
+      <span><span class="k p">+</span> augmenter le réglage</span>
+      <span><span class="k m">−</span> le diminuer</span>
+      <span><span class="src m">Manuel p.X</span> sens donné par le manuel Roche</span>
+      <span><span class="src">Général</span> règle générale de pan-car</span>
+      <span>Un changement à la fois, et notez tout.</span>
+    </div>
+  </section>
+
+  <!-- ================= REAR ================= -->
+  <section class="zone">
+    <h2>Arrière</h2>
+    <div class="cols">
+      <article class="b" data-n="16"><h3><i class="n">16</i>Amorto central DVS<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Huile / ressort plus durs : plus d'entrée et de réactivité, moins de motricité.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus souples : plus de motricité arrière, plus doux.</span></div>
+        <div class="r"><span class="k">Rebond</span><span>Plus de rebond : pod plaqué, plus de motricité et de stabilité.</span></div>
+        <div class="r"><span class="k">Long</span><span>Amorto long : mieux sur les bosses, plus de motricité (manuel p.14).</span></div>
+        <p class="kit">kit <b>court · 450 cst · ressort 2,7 · piston 3 trous</b></p></div></article>
+
+      <article class="b" data-n="17"><h3><i class="n">17</i>Amortos latéraux<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Huile plus épaisse : roulis plus lent, plus stable, un peu plus d'entrée.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus fluide : plus de grip arrière et de réactivité.</span></div>
+        <div class="r"><span class="k">M.Hard</span><span>Ressorts mi-durs : moins de roulis, plus d'entrée, moins de grip arrière.</span></div>
+        <p class="kit">kit <b>ressort Medium · 800 cst · piston 2 trous</b> · même rebond des deux côtés</p></div></article>
+
+      <article class="b" data-n="18"><h3><i class="n">18</i>Biellette latérale<span class="src m">Manuel p.2</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Vers le bas (plus de cales) : plus de stabilité, moins de direction en milieu de virage.</span></div>
+        <div class="r"><span class="k m">−</span><span>Vers le haut : plus de direction en milieu de virage, moins stable.</span></div>
+        <div class="r"><span class="k">Angle</span><span>Angle accru : plus de direction et de vitesse en virage.</span></div>
+        <p class="kit">kit <b>à plat, angle réduit</b></p></div></article>
+
+      <article class="b" data-n="19"><h3><i class="n">19</i>Platine supérieure du pod<span class="src m">Manuel p.4</span></h3><div class="rows">
+        <div class="r"><span class="k">Avant</span><span>Plus stable à l'accélération.</span></div>
+        <div class="r"><span class="k">Arrière</span><span>Plus de direction à l'accélération.</span></div></div></article>
+
+      <article class="b" data-n="20"><h3><i class="n">20</i>Pivot central<span class="src m">Manuel p.2</span></h3><div class="rows">
+        <div class="r"><span class="k">−0,5</span><span>Pivot abaissé de 0,5 mm : stabilité arrière accrue.</span></div>
+        <p class="kit">kit <b>0</b></p></div></article>
+
+      <article class="b" data-n="21"><h3><i class="n">21</i>Garde au sol arrière<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus haute : plus de transfert, plus de grip arrière et d'entrée, moins réactif.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus basse : plus réactif, moins de transfert de masse.</span></div></div></article>
+
+      <article class="b" data-n="22"><h3><i class="n">22</i>Débattement arrière<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de grip sur piste bosselée ou peu adhérente, réponse plus lente.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus direct et réactif : piste lisse et adhérente.</span></div>
+        <p class="kit">Réglé par la longueur de l'amorto central (manuel p.13)</p></div></article>
+
+      <article class="b" data-n="23"><h3><i class="n">23</i>Différentiel<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus libre : plus de direction, surtout en sortie ; moins de motricité.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus serré : plus de motricité et de stabilité à l'accélération.</span></div>
+        <div class="r"><span class="k">Acier</span><span>Axe acier : plus de motricité et de stabilité.</span></div>
+        <p class="kit">Serrer juste assez pour qu'il ne patine pas, jamais trop (manuel p.7)</p></div></article>
+
+      <article class="b" data-n="24"><h3><i class="n">24</i>Pneus avant<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus d'additif (temps, surface) : plus de grip avant, plus de direction.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins d'additif : moins de direction.</span></div>
+        <div class="r"><span class="k">Ø</span><span>Plus grand : plus de grip avant, relève l'avant.</span></div></div></article>
+
+      <article class="b" data-n="25"><h3><i class="n">25</i>Pneus arrière<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus d'additif : plus de motricité arrière.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins d'additif : moins de motricité, plus de direction.</span></div>
+        <div class="r"><span class="k">Ø</span><span>Plus grand : développement plus long (vitesse de pointe).</span></div></div></article>
+
+      <article class="b" data-n="26"><h3><i class="n">26</i>Pignon<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de dents : plus de vitesse de pointe, moteur plus chaud.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins de dents : plus d'accélération, moteur plus frais.</span></div>
+        <p class="kit">La fiche calcule le rapport final et le développement</p></div></article>
+    </div>
+  </section>
+</main>
+
+<p class="foot">Effets indicatifs : ils dépendent de la piste, des pneus et du reste du setup. Les sens marqués « Manuel » viennent du manuel de la Roche Rapide P10W EVO2, les autres sont des règles générales de pan-car. Projet non officiel, sans lien avec Roche.<span class="noprint"> — <a href="p10w-evo2-setup.html">Ouvrir la fiche de réglage interactive</a></span></p>
+
+<script>
+/* Link numbered pins on the car with their boxes (hover, focus, click). */
+const hl=(n,on)=>document.querySelectorAll('[data-n="'+n+'"]').forEach(e=>e.classList.toggle('hl',on));
+document.querySelectorAll('.b[data-n]').forEach(b=>{
+  b.addEventListener('mouseenter',()=>hl(b.dataset.n,true)); b.addEventListener('mouseleave',()=>hl(b.dataset.n,false));});
+document.querySelectorAll('.pin').forEach(p=>{
+  const n=p.dataset.n, box=document.querySelector('.b[data-n="'+n+'"]'); if(!box) return;
+  p.setAttribute('tabindex','0'); p.setAttribute('role','link');
+  p.setAttribute('aria-label',n+' — '+box.querySelector('h3').firstChild.nextSibling.textContent.trim());
+  const go=()=>{box.scrollIntoView({behavior:'smooth',block:'center'}); hl(n,true); setTimeout(()=>hl(n,false),1600);};
+  p.addEventListener('mouseenter',()=>hl(n,true)); p.addEventListener('mouseleave',()=>hl(n,false));
+  p.addEventListener('click',go); p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+</script>
+</body>
+</html>
