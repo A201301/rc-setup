@@ -108,6 +108,10 @@ a:focus-visible,button:focus-visible,.pin:focus-visible{outline:2px solid var(--
   .sheet{grid-template-columns:1fr;padding:10px}
   .center{display:flex}
   .center .grid2{grid-template-columns:1fr}
+  /* phone: the symptom guide comes right under the car, before the chassis boxes */
+  .center>.symbox{order:1}
+  .center>.grid2{order:2}
+  .center>.legend{order:3}
   .top h1 span{display:none}
 }
 
@@ -273,7 +277,7 @@ a:focus-visible,button:focus-visible,.pin:focus-visible{outline:2px solid var(--
         <p class="kit">Biellette de pod, bras sup., pivot de bras inf., bloc de chasse · kit <b>standard</b></p></div></article>
     </div>
 
-    <div class="box">
+    <div class="box symbox">
       <table class="sym">
         <tr><th>Pas assez de direction en entrée</th><td><i class="n">1</i> moins de chasse · <i class="n">2</i> plus de chasse réactive · <i class="n">4</i> + cale · <i class="n">5</i> rotule int. · <i class="n">6</i> huile + fluide · <i class="n">8</i> ouverture</td></tr>
         <tr><th>Sous-vire en milieu de virage</th><td><i class="n">3</i> ressort + souple · <i class="n">7</i> + de carrossage · <i class="n">18</i> biellette vers le haut, angle accru · <i class="n">24</i> + d'additif avant</td></tr>
