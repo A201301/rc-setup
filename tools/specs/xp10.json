@@ -1,0 +1,9 @@
+{
+  "pdf": "../../Xray-XP10/doc/x10_2026_manual_v01_low.pdf",
+  "out": "../../Xray-XP10/svg",
+  "defaults": {"format": "svg", "jpeg": 82},
+  "figs": [
+    {"name": "f_spring", "page": 6, "rect": [405, 500, 557, 602], "note": "Front coil springs table (manual p.6)"},
+    {"name": "camber_kp", "page": 6, "rect": [384, 440, 557, 498], "note": "Camber kingpin axles 0.5° / 1° / 1.5° (manual p.6)"}
+  ]
+}
