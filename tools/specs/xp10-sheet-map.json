@@ -1,0 +1,740 @@
+{
+ "fields": "xp10-sheet-fields.json",
+ "layout_out": "../../Xray-XP10/js/data/sheet-layout.js",
+ "preset_out": "../../Xray-XP10/js/data/basic-setup.js",
+ "preset_const": "BASIC",
+ "memo_box": [
+  17.2,
+  780.5,
+  230.9,
+  820.7
+ ],
+ "text": [
+  {
+   "id": "event",
+   "sheet": "race"
+  },
+  {
+   "id": "track",
+   "sheet": "track"
+  },
+  {
+   "id": "driver",
+   "sheet": "name"
+  },
+  {
+   "id": "date",
+   "sheet": "date",
+   "kind": "date",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "ttemp",
+   "sheet": "temperature",
+   "kind": "num",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "qual",
+   "sheet": "qual",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "final",
+   "sheet": "final",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "bestlap",
+   "sheet": "best-lap"
+  },
+  {
+   "id": "laps",
+   "sheet": "laps",
+   "kind": "num",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "rtime",
+   "sheet": "time",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "f_spring",
+   "sheet": "fr-spring",
+   "kind": "opt",
+   "read": {
+    "gold": [
+     1.5,
+     1.7
+    ],
+    "silver": [
+     1.8,
+     2.0
+    ],
+    "black": [
+     2.1,
+     2.3
+    ]
+   }
+  },
+  {
+   "id": "kp_oil",
+   "sheet": "lube",
+   "kind": "oil"
+  },
+  {
+   "id": "caster",
+   "sheet": "link shim",
+   "kind": "num"
+  },
+  {
+   "id": "caster_shim",
+   "sheet": "caster-shim",
+   "kind": "num"
+  },
+  {
+   "id": "camber",
+   "sheet": "l-camber",
+   "kind": "opt",
+   "read": {
+    "0.5": [
+     0.5,
+     0.5
+    ],
+    "1": [
+     1.0,
+     1.0
+    ],
+    "1.5": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "camber",
+   "sheet": "r-camber",
+   "kind": "opt",
+   "read": {
+    "0.5": [
+     0.5,
+     0.5
+    ],
+    "1": [
+     1.0,
+     1.0
+    ],
+    "1.5": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "f_droop",
+   "sheet": "fr-droop",
+   "kind": "num"
+  },
+  {
+   "id": "kp_up",
+   "sheet": "king-pin-shim-up",
+   "kind": "num"
+  },
+  {
+   "id": "kp_down",
+   "sheet": "king-pin-shim-down",
+   "kind": "num"
+  },
+  {
+   "id": "f_rh",
+   "sheet": "fr-ride-height",
+   "kind": "num"
+  },
+  {
+   "id": "rh_washer",
+   "sheet": "ride-height-washer",
+   "kind": "num"
+  },
+  {
+   "id": "rh_shims",
+   "sheet": "ride-height-shims",
+   "kind": "num"
+  },
+  {
+   "id": "bump_shim",
+   "sheet": "bump-steer-shim",
+   "kind": "num"
+  },
+  {
+   "id": "ack_shim",
+   "sheet": "ackermann-shims1",
+   "kind": "num"
+  },
+  {
+   "id": "ack_shim2",
+   "sheet": "ackermann-shims2",
+   "kind": "num"
+  },
+  {
+   "id": "f_width",
+   "sheet": "fr-width",
+   "kind": "num"
+  },
+  {
+   "id": "toe",
+   "sheet": "toe-out",
+   "kind": "num"
+  },
+  {
+   "id": "steer_lock",
+   "sheet": "steer-lock",
+   "kind": "num"
+  },
+  {
+   "id": "offset_shim",
+   "sheet": "offset-shim",
+   "kind": "num"
+  },
+  {
+   "id": "chassis_o",
+   "sheet": "chassis-other",
+   "fmt": {
+    "fs": 6
+   }
+  },
+  {
+   "id": "c_oil",
+   "sheet": "shock-oil",
+   "kind": "oil"
+  },
+  {
+   "id": "c_rebound",
+   "sheet": "shock-rebound",
+   "kind": "num"
+  },
+  {
+   "id": "tube_oil",
+   "sheet": "rebound",
+   "kind": "oil"
+  },
+  {
+   "id": "b_rate",
+   "sheet": "shock-spring",
+   "fmt": {
+    "if": [
+     "b_type",
+     "conical"
+    ]
+   }
+  },
+  {
+   "id": "b_rate",
+   "sheet": "Straight-linear",
+   "fmt": {
+    "if": [
+     "b_type",
+     "straight"
+    ]
+   }
+  },
+  {
+   "id": "shock_fr_shim",
+   "sheet": "shock-fr-shim",
+   "kind": "num"
+  },
+  {
+   "id": "shock_re_shim",
+   "sheet": "shock-re-shim",
+   "kind": "num"
+  },
+  {
+   "id": "s_oil",
+   "sheet": "damping-oil",
+   "kind": "oil"
+  },
+  {
+   "id": "s_spring",
+   "sheet": "side-springs",
+   "kind": "opt",
+   "read": {
+    "0.5": [
+     0.5,
+     0.5
+    ],
+    "0.6": [
+     0.6,
+     0.6
+    ],
+    "0.9": [
+     0.9,
+     0.9
+    ],
+    "1.2": [
+     1.2,
+     1.2
+    ],
+    "1.5": [
+     1.5,
+     1.5
+    ],
+    "1.8": [
+     1.8,
+     1.8
+    ]
+   }
+  },
+  {
+   "id": "pod_angle",
+   "sheet": "pod-angle",
+   "kind": "num"
+  },
+  {
+   "id": "rc_over",
+   "sheet": "roll-center-shim01",
+   "kind": "num"
+  },
+  {
+   "id": "rc_under",
+   "sheet": "roll-center-shim02",
+   "kind": "num"
+  },
+  {
+   "id": "link_fr_shim",
+   "sheet": "link-fr-shim",
+   "kind": "num"
+  },
+  {
+   "id": "link_re_shim",
+   "sheet": "link-re-shim",
+   "kind": "num"
+  },
+  {
+   "id": "r_rh",
+   "sheet": "re-ride-height",
+   "kind": "num"
+  },
+  {
+   "id": "droop",
+   "sheet": "droop",
+   "kind": "num"
+  },
+  {
+   "id": "diff_oil",
+   "sheet": "diff-oil",
+   "kind": "oil",
+   "fmt": {
+    "pl": 14
+   }
+  },
+  {
+   "id": "r_width",
+   "sheet": "rear-width",
+   "kind": "num"
+  },
+  {
+   "id": "motor_shim",
+   "sheet": "motor-shim",
+   "kind": "num"
+  },
+  {
+   "id": "f_tire",
+   "sheet": "tires-type-front",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "r_tire",
+   "sheet": "tires-type-re",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "f_dia",
+   "sheet": "diameter-front",
+   "kind": "num",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "r_dia",
+   "sheet": "diameter-re",
+   "kind": "num",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "f_add",
+   "sheet": "additive-front",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "r_add",
+   "sheet": "additive-re",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "f_time",
+   "sheet": "additive-timing-front",
+   "kind": "num",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "r_time",
+   "sheet": "additive-timing-re",
+   "kind": "num",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "f_wipe",
+   "sheet": "wipe-of-time-front",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "r_wipe",
+   "sheet": "wipe-of-time-re",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "glue",
+   "sheet": "side-wall-glue",
+   "kind": "num",
+   "index": 0,
+   "note": "side-wall-glue is also the name of the ADDITIVE AREA box on the XRAY form; box 0 = DIA. under SIDE WALL GLUE"
+  },
+  {
+   "id": "f_area",
+   "rect": [
+    131.8,
+    519.1,
+    174.0,
+    532.9
+   ],
+   "kind": "bands",
+   "fmt": {
+    "also": [
+     "r_area"
+    ]
+   }
+  },
+  {
+   "id": "spur",
+   "sheet": "spur",
+   "kind": "num",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "pinion",
+   "sheet": "pinion",
+   "kind": "num",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "fdr",
+   "sheet": "fdr",
+   "fmt": {
+    "a": "c"
+   }
+  },
+  {
+   "id": "motor",
+   "sheet": "motor"
+  },
+  {
+   "id": "esc",
+   "sheet": "speedo"
+  },
+  {
+   "id": "servo",
+   "sheet": "servo"
+  },
+  {
+   "id": "batt",
+   "sheet": "battery"
+  },
+  {
+   "id": "body",
+   "sheet": "body-type"
+  }
+ ],
+ "check": [
+  {
+   "id": "condition",
+   "sheet": "track_surface",
+   "values": {
+    "carpet": "1",
+    "asphalt": "2"
+   }
+  },
+  {
+   "id": "layout",
+   "sheet": "track_layout",
+   "values": {
+    "technical": "1",
+    "mixed": "2",
+    "fast": "3"
+   }
+  },
+  {
+   "id": "traction",
+   "sheet": "traction",
+   "values": {
+    "low": "1",
+    "medium": "2",
+    "high": "3"
+   }
+  },
+  {
+   "id": "f_brace",
+   "sheet": "fr-brace",
+   "values": {
+    "soft": "1",
+    "medium": "2",
+    "stiff": "3"
+   }
+  },
+  {
+   "id": "w_axle",
+   "sheet": "wheel-axle",
+   "values": {
+    "kit": "1",
+    "trail": "2"
+   }
+  },
+  {
+   "id": "st_block",
+   "sheet": "steer-block1",
+   "values": {
+    "alu": "1",
+    "composite": "2"
+   }
+  },
+  {
+   "id": "ack_pos",
+   "sheet": "acker-position",
+   "values": {
+    "outside": "1",
+    "inside": "2"
+   },
+   "dot": true
+  },
+  {
+   "id": "servo_saver",
+   "sheet": "servo-saver",
+   "values": {
+    "kit": "1",
+    "adj_in": "2",
+    "adj_mid": "3",
+    "adj_out": "4",
+    "fixed": "5"
+   }
+  },
+  {
+   "id": "linkage",
+   "sheet": "linkage-position",
+   "values": {
+    "1": "1",
+    "2": "2"
+   },
+   "dot": true
+  },
+  {
+   "id": "wheelbase",
+   "sheet": "wheelbase1",
+   "values": {
+    "long": "1",
+    "std": "2",
+    "short": "3"
+   },
+   "dot": true
+  },
+  {
+   "id": "chassis",
+   "sheet": "chassis",
+   "values": {
+    "carbon": "1"
+   }
+  },
+  {
+   "id": "battery_type",
+   "sheet": "battery-type",
+   "values": {
+    "shorty": "1",
+    "mid": "2"
+   }
+  },
+  {
+   "id": "servo_size",
+   "sheet": "servo-type1",
+   "values": {
+    "standard": "1",
+    "mid": "2",
+    "micro": "3"
+   }
+  },
+  {
+   "id": "servo_mount",
+   "sheet": "servo-mount",
+   "values": {
+    "fixed": "1",
+    "floating": "2"
+   }
+  },
+  {
+   "id": "servo_post",
+   "sheet": "servo-post",
+   "values": {
+    "1": "1",
+    "2": "2"
+   },
+   "dot": true
+  },
+  {
+   "id": "c_type",
+   "sheet": "cent-shock",
+   "values": {
+    "shock": "1",
+    "tube": "2"
+   }
+  },
+  {
+   "id": "b_type",
+   "sheet": "springs2",
+   "values": {
+    "conical": "1",
+    "straight": "2"
+   }
+  },
+  {
+   "id": "preload",
+   "sheet": "preload",
+   "values": {
+    "little": "1",
+    "medium": "2",
+    "big": "3"
+   }
+  },
+  {
+   "id": "pivot_pos",
+   "sheet": "pivot-mounting-pos",
+   "values": {
+    "forward": "1",
+    "middle": "2",
+    "rearward": "3"
+   },
+   "dot": true
+  },
+  {
+   "id": "pod_link",
+   "sheet": "pod-link",
+   "values": {
+    "outer": "1",
+    "middle": "2",
+    "inner": "3"
+   },
+   "dot": true
+  },
+  {
+   "id": "ecc_bush",
+   "sheet": "ecc-bush",
+   "values": {
+    "h2.5": "1",
+    "h2.0": "2",
+    "h1.5": "3",
+    "h1.0": "4",
+    "h0.5": "5",
+    "0": "6",
+    "l0.5": "7",
+    "l1.0": "8",
+    "l1.5": "9",
+    "l2.0": "10",
+    "l2.5": "11"
+   }
+  },
+  {
+   "id": "diff_type",
+   "sheet": "differential",
+   "values": {
+    "ball": "1",
+    "gear": "2",
+    "solid": "3"
+   }
+  },
+  {
+   "id": "diff",
+   "sheet": "diff-setting",
+   "values": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5"
+   }
+  },
+  {
+   "id": "r_axle",
+   "sheet": "rear-axle",
+   "values": {
+    "graphite": "1",
+    "steel": "2"
+   }
+  }
+ ],
+ "points": [
+  {
+   "id": "flex",
+   "dot": true,
+   "points": {
+    "front": "side-brace-flex1",
+    "midfront": "side-brace-flex3",
+    "middle": "side-brace-flex2",
+    "rear": "side-brace-flex4"
+   },
+   "flag": {
+    "sheet": "side-brace01",
+    "on": "1",
+    "off": "2"
+   },
+   "multi": true
+  }
+ ],
+ "fixed": [
+  {
+   "sheet": "rubber-foam",
+   "value": "2",
+   "note": "foam tyres only (pan car)"
+  }
+ ]
+}

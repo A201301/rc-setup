@@ -60,3 +60,16 @@ Les chemins sont relatifs au fichier JSON. Chaque section peut changer `format` 
 
 - Les manuels XRAY dessinent les pièces en **images** (rendus 3D), avec textes, cotes et tableaux en vectoriel : un SVG extrait contient donc les deux. Le manuel Roche était entièrement vectoriel.
 - Les PDF des manuels restent hors de Git (`*/doc/` dans `.gitignore`) ; `tools/out/` aussi (aperçus et essais).
+
+## Fiche de réglage d'une voiture : positions des cases et setup de base
+
+Quand le constructeur fournit une fiche **remplie** sous forme de formulaire PDF (cas de la XRAY XP10) :
+
+```sh
+tools/.venv/bin/python tools/sheet_fields.py Xray-XP10/doc/xp10_2026_set_up_basic.pdf tools/specs/xp10-sheet-fields.json
+python3 tools/sheet_layout.py tools/specs/xp10-sheet-map.json
+```
+
+- `sheet_fields.py` lit les champs du formulaire : nom, position, options et valeur.
+- `tools/specs/xp10-sheet-map.json` relie chaque réglage de la page à son champ sur la fiche.
+- `sheet_layout.py` génère `js/data/sheet-layout.js` (où écrire chaque valeur sur `svg/sheet.svg`) et `js/data/basic-setup.js` (le setup de base). Ces deux fichiers ne se modifient pas à la main.

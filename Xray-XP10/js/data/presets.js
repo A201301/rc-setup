@@ -1,0 +1,29 @@
+/* XP10 setup — data: built-in setups shown in the Setups… dialog. To add one, define it here and add it to PRESETS. */
+/* The XRAY basic setup is read from the official filled sheet by tools/sheet_layout.py (js/data/basic-setup.js).
+   It is the default baseline (KIT / KIT_NAME are the names js/app.js uses for it). */
+const KIT=BASIC;
+const KIT_NAME='XRAY basic setup (XP10 sheet)';
+/* Alexander Hagberg (XRAY factory driver) — PRO10 EuroCup, MRTE, 04/07/2026.
+   Typed from his setup sheet (Xray-XP10/doc/xray-x10-alexander-hagberg-eurocup10-evry.png, not published). */
+const HAGBERG={
+  event:'PRO10 Eurocup',track:'MRTE',driver:'Alexander Hagberg',date:'2026-07-04',
+  ttemp:'50',qual:'1',bestlap:'13.1',laps:'23',rtime:'5:10',condition:'asphalt',layout:'fast',traction:'high',
+  f_spring:'other',f_spring_o:'1.8 long',kp_oil:'20000',caster:'7.5',caster_shim:'5',camber:'other',camber_o:'2.5',
+  f_droop:'1.25',kp_up:'0.1',kp_down:'1.25',f_rh:'6.2',rh_washer:'5',rh_shims:'0',bump_shim:'1',
+  f_brace:'stiff',w_axle:'trail',st_block:'alu',ack_pos:'inside',ack_shim:'0',ack_shim2:'3',servo_saver:'adj_in',linkage:'1',
+  f_width:'215',toe:'0.75',wheelbase:'std',steer_lock:'24',offset_shim:'0',
+  chassis:'carbon',flex:['front','midfront','middle'],battery_type:'mid',servo_size:'standard',servo_mount:'fixed',servo_post:'1',
+  c_oil:'2000',c_rebound:'0',shock_re_shim:'2',b_type:'straight',s_oil:'600',
+  pod_angle:'0.8',rc_over:'1',rc_under:'0',pivot_pos:'middle',link_fr_shim:'2',link_re_shim:'0',pod_link:'middle',ecc_bush:'h0.5',
+  r_rh:'6.8',droop:'1.25',diff_type:'ball',diff:'5',r_axle:'steel',r_width:'233',motor_shim:'0',
+  f_tire:'Hot Race 37',r_tire:'Hot Race 30',f_dia:'56.5',r_dia:'57.5',f_add:'Spider Red',r_add:'Spider Red',
+  f_time:'60',r_time:'60',f_wipe:'8',r_wipe:'8',
+  f_area:[true,true,true,true,true,true,true,true],r_area:[true,true,true,true,true,true,true,true],
+  motor:'HW G3 4.5T',esc:'HW XR10 PRO G3',servo:'Sanwa PGS-LHR',batt:'Team EAM 7700',spur:'81',pinion:'14',
+  body:'Mirage 0.5mm, 148mm height, side wings 28mm above body',
+  memo:'X12 side shocks used, C=1.5 spring. X-stiff rear long bump spring. Front brace - 1x mounted below arm.\n'+
+   'Sheet notes: front shock shim written as "Nut"; center shock / center tube not ticked; additive area "Full"; rollout 31 mm as written.'};
+const PRESETS=[
+  {name:KIT_NAME,data:KIT},
+  {name:'Alexander Hagberg – PRO10 EuroCup, MRTE (2026-07-04)',data:HAGBERG}
+];

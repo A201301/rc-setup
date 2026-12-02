@@ -31,6 +31,17 @@ Les setups sont enregistrés **dans le navigateur** de chacun (rien n'est envoy�
 
 Pour qu'un setup apparaisse chez tout le monde dans **Setups…**, il faut l'ajouter dans [`js/data/presets.js`](Roche-P10Evo/js/data/presets.js) (voir plus bas).
 
+## XRAY XP10
+
+Fiche de réglage interactive pour la XRAY XP10 (pan-car 1/10), sur le même modèle. Première version : les schémas du manuel sont en cours d'ajout.
+
+👉 **https://a201301.github.io/rc-setup/Xray-XP10/xp10-setup.html**
+
+- Tous les réglages de la fiche XRAY officielle, avec le **setup de base XRAY** comme référence (lu directement dans la fiche « basic »).
+- Effet en direct sur le comportement : les sens marqués « Manuel » viennent du manuel XRAY X10'26 & XP10, les autres sont des règles générales de pan-car.
+- Conseils du manuel selon l'adhérence (renfort avant, raideur du châssis, huile des pivots).
+- Fiche XRAY remplie automatiquement, à imprimer ou à télécharger.
+
 ## Organisation du projet
 
 ```
@@ -50,6 +61,18 @@ Roche-P10Evo/
 ├── svg/                    fiche Roche et schémas du manuel
 ├── img/top-view.jpg        vue de dessus du manuel (aide-mémoire)
 └── doc/                    manuel et fiche vierge en PDF (non publiés, ignorés par Git)
+Xray-XP10/
+├── xp10-setup.html         la page (même structure que la Roche)
+├── css/, js/app.js, js/i18n/fr.js   copiés de la Roche puis adaptés
+├── js/data/
+│   ├── model.js            réglages, effets, conseils du manuel XRAY
+│   ├── sheet-layout.js     position des cases sur la fiche XRAY (généré)
+│   ├── basic-setup.js      setup de base XRAY (généré)
+│   ├── presets.js          setups intégrés
+│   └── figs.js             légendes des schémas
+├── svg/                    fiche XRAY vierge et schémas du manuel (extraits avec tools/)
+└── doc/                    manuel, fiche vierge et fiche « basic » en PDF (non publiés, ignorés par Git)
+tools/                      découpe des manuels et fiches PDF (voir tools/README.md)
 ```
 
 C'est un site **100 % statique** : pas de serveur, pas de base de données, pas de dépendance. GitHub Pages publie le dépôt tel quel à chaque `git push`.
@@ -89,4 +112,4 @@ GitHub Pages met quelques minutes à publier, et les navigateurs gardent les fic
 
 ## Crédits
 
-Schémas, fiche de réglage et valeurs d'origine tirés du manuel de la Roche Rapide P10W EVO2. Projet non officiel, sans lien avec Roche.
+Schémas, fiches de réglage et valeurs d'origine tirés des manuels de la Roche Rapide P10W EVO2 et de la XRAY X10'26 & XP10. Projet non officiel, sans lien avec Roche ni XRAY.
