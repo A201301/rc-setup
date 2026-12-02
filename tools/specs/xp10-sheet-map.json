@@ -736,5 +736,11 @@
    "value": "2",
    "note": "foam tyres only (pan car)"
   }
- ]
+ ],
+ "corrections": {
+  "s_oil": {
+   "value": "10000",
+   "note": "the XRAY basic sheet says 50K; kit side tube oil is 10K cSt (manual p.18)"
+  }
+ }
 }

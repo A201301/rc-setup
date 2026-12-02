@@ -561,7 +561,7 @@ function helpHTML(){const b=(en,fr)=>'<b>'+L(en,fr)+'</b>';
   '<li>'+L('The sheet button next to a setting shows where it goes on the XRAY setup sheet.','Le bouton fiche à côté d\'un réglage montre où il s\'écrit sur la fiche XRAY.')+'</li>',
   '<li>'+L('Pick the track <b>traction</b>: the manual\'s tips for that traction appear in the right panel.','Choisissez l\'<b>adhérence</b> de la piste : les conseils du manuel pour cette adhérence s\'affichent dans le panneau de droite.')+'</li></ul>',
   '<h3>'+L('3. Save and share','3. Enregistrer et partager')+'</h3>',
-  '<ul><li>'+b('Setups…','Setups…')+L(': name the setup and press <b>Save current</b>. The XRAY basic setup can be loaded or used as baseline.',' : nommez le setup puis <b>Enregistrer l\'actuel</b>. Le setup de base XRAY peut être chargé ou pris comme référence.')+'</li>',
+  '<ul><li>'+b('Setups…','Setups…')+L(': name the setup and press <b>Save current</b>. The manual initial setting (out of the box) can be loaded or used as baseline.',' : nommez le setup puis <b>Enregistrer l\'actuel</b>. Le réglage d\'origine du manuel (de boîte) peut être chargé ou pris comme référence.')+'</li>',
   '<li>'+b('••• → Export…','••• → Exporter…')+L(': downloads the setup as a .json file — send it to a friend.',' : télécharge le setup en fichier .json — envoyez-le à un copain.')+'</li>',
   '<li>'+b('••• → Import…','••• → Importer…')+L(': opens a .json file received from someone.',' : ouvre un fichier .json reçu de quelqu\'un.')+'</li></ul>',
   '<h3>'+L('4. XRAY setup sheet','4. Fiche de réglage XRAY')+'</h3>',

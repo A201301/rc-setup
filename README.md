@@ -37,7 +37,8 @@ Fiche de réglage interactive pour la XRAY XP10 (pan-car 1/10), sur le même mod
 
 👉 **https://a201301.github.io/rc-setup/Xray-XP10/xp10-setup.html**
 
-- Tous les réglages de la fiche XRAY officielle, avec le **setup de base XRAY** comme référence (lu directement dans la fiche « basic »).
+- Tous les réglages de la fiche XRAY officielle, avec comme référence le **réglage d'origine du manuel** : la voiture montée « de boîte ».
+- Setups intégrés : réglage d'origine du manuel, Alexander Hagberg (PRO10 EuroCup, MRTE).
 - Effet en direct sur le comportement : les sens marqués « Manuel » viennent du manuel XRAY X10'26 & XP10, les autres sont des règles générales de pan-car.
 - Schémas du manuel XRAY pour chaque réglage concerné, avec la page du manuel.
 - Conseils du manuel selon l'adhérence (renfort avant, raideur du châssis, huile des pivots).
@@ -68,8 +69,8 @@ Xray-XP10/
 ├── js/data/
 │   ├── model.js            réglages, effets, conseils du manuel XRAY
 │   ├── sheet-layout.js     position des cases sur la fiche XRAY (généré)
-│   ├── basic-setup.js      setup de base XRAY (généré)
-│   ├── presets.js          setups intégrés
+│   ├── basic-setup.js      valeurs de la fiche « basic » XRAY, base du réglage d'origine (généré)
+│   ├── presets.js          setups intégrés (dont le réglage d'origine du manuel)
 │   └── figs.js             légendes des schémas
 ├── svg/                    fiche XRAY vierge et schémas du manuel (extraits avec tools/)
 └── doc/                    manuel, fiche vierge et fiche « basic » en PDF (non publiés, ignorés par Git)

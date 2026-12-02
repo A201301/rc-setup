@@ -1,8 +1,22 @@
 /* XP10 setup — data: built-in setups shown in the Setups… dialog. To add one, define it here and add it to PRESETS. */
-/* The XRAY basic setup is read from the official filled sheet by tools/sheet_layout.py (js/data/basic-setup.js).
-   It is the default baseline (KIT / KIT_NAME are the names js/app.js uses for it). */
-const KIT=BASIC;
-const KIT_NAME='XRAY basic setup (XP10 sheet)';
+
+/* Out-of-the-box car: the initial settings of the XRAY X10'26 & XP10 manual ("INITIAL SETTING" / "INCLUDED XP10").
+   This is the default baseline (KIT / KIT_NAME are the names js/app.js uses for it).
+   It is the only built-in XRAY setup. It starts from the XRAY basic sheet values (js/data/basic-setup.js,
+   read from the official filled sheet by tools/sheet_layout.py; not offered as a setup of its own)
+   and replaces the values where the manual gives a different initial setting.
+   Values the manual does not give (ride heights, droop, widths, toe, shock oil, diff, shock angle shims…)
+   stay as on the XRAY basic sheet. */
+const KIT={...BASIC,
+  event:'',
+  kp_oil:'10000',     /* manual p.10: 10K cSt included (basic sheet: 15K) */
+  kp_up:'0.3',        /* manual p.10: 0.3 mm above the steering block (0.2 + 0.1 steel shims; basic sheet: 0) */
+  pod_link:'outer',   /* manual p.15: outer position is the initial setting (basic sheet: middle) */
+  ecc_bush:'l0.5',    /* manual p.20: 0.5 bushing, orientation lower (basic sheet: lower 1.0) */
+  s_oil:'10000'       /* manual p.18: 10K cSt included */
+};
+const KIT_NAME='Manual initial setting (out of the box)';
+
 /* Alexander Hagberg (XRAY factory driver) — PRO10 EuroCup, MRTE, 04/07/2026.
    Typed from his setup sheet (Xray-XP10/doc/xray-x10-alexander-hagberg-eurocup10-evry.png, not published). */
 const HAGBERG={
