@@ -25,7 +25,7 @@ const clone=o=>JSON.parse(JSON.stringify(o||{}));
 /* data migration hook: none needed yet for the XP10 page */
 const mig=o=>o;
 let state=LS.get(KEY,null);
-if(!state||!state.cur) state={cur:clone(KIT),base:clone(KIT),baseName:KIT_NAME,baseAt:null};
+if(!state||!state.cur) state={cur:clone(KIT),base:clone(KIT),baseName:KIT_NAME,baseAt:Date.now()};
 mig(state.cur); mig(state.base); LS.set(LIB,LS.get(LIB,[]).map(e=>(mig(e.data),e)));
 
 const $=(s,r=document)=>r.querySelector(s);
@@ -530,7 +530,8 @@ $('#fImport').onchange=e=>{const file=e.target.files[0]; if(!file) return; const
 
 /* library */
 function renderLib(){const lib=LS.get(LIB,[]), ul=$('#libList'); ul.innerHTML='';
-  PRESETS.forEach(p=>{const li=el('li'); li.innerHTML=`<div class="nm">${esc(T(p.name))}<small>${L('Built-in','Intégré')}</small></div>`;
+  PRESETS.forEach(p=>{const li=el('li'); const st=[]; if(JSON.stringify(p.data)===JSON.stringify(state.cur)) st.push(L('Loaded','Chargé')); if(p.name===state.baseName) st.push(L('Reference','Référence'));
+    li.innerHTML=`<div class="nm">${esc(T(p.name))}<small>${L('Built-in','Intégré')}${st.length?' · <b>'+st.join(' · ')+'</b>':''}</small></div>`;
     const mk=(t,fn,cls)=>{const b=el('button','btn'+(cls?' '+cls:''),t); b.type='button'; b.onclick=fn; li.append(b);};
     mk(L('Load','Charger'),()=>{state.cur=clone(p.data); persist(); $('#dLib').close(); toast(L('Loaded ','Chargé : ')+T(p.name));},'primary');
     mk(L('As baseline','Comme référence'),()=>{state.base=clone(p.data); state.baseName=p.name; state.baseAt=Date.now(); persist(); $('#dLib').close(); toast(L('Baseline: ','Référence : ')+T(p.name));});

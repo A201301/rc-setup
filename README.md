@@ -13,7 +13,7 @@ Fonctionne sur ordinateur et sur téléphone, sans rien installer.
 ### Ce que fait la page
 
 - **Tous les réglages de la voiture** : train avant, châssis, amortos, pod arrière, pneus, motorisation, poids, avec les valeurs d'origine du kit.
-- **Effet en direct** : chaque modification par rapport à la référence montre son effet sur le comportement (inscription, milieu de virage, sortie, motricité, stabilité, réactivité). Les effets marqués « Manuel » viennent du manuel Roche, les autres sont des règles générales de pan-car.
+- **Effet en direct** : chaque modification par rapport à la référence montre son effet sur le comportement (inscription, milieu de virage, sortie, motricité, stabilité, réactivité). Les effets marqués « Manuel » viennent du manuel Roche, les autres sont des règles générales de pan-car. Seul le sens vient du manuel : les amplitudes sont des estimations (voir [docs/modele-des-effets.md](docs/modele-des-effets.md)).
 - **Schémas du manuel** pour chaque réglage concerné, avec la page du manuel.
 - **Fiche Roche officielle** remplie automatiquement, à imprimer ou à télécharger.
 - **Aide-mémoire** ([`cheatsheet.html`](https://a201301.github.io/rc-setup/Roche-P10Evo/cheatsheet.html)) : l'effet de chaque réglage sur une seule page, avec la voiture vue de dessus, à imprimer en A4.
@@ -74,7 +74,8 @@ Xray-XP10/
 │   └── figs.js             légendes des schémas
 ├── svg/                    fiche XRAY vierge et schémas du manuel (extraits avec tools/)
 └── doc/                    manuel, fiche vierge et fiche « basic » en PDF (non publiés, ignorés par Git)
-tools/                      découpe des manuels et fiches PDF (voir tools/README.md)
+docs/modele-des-effets.md   comment les effets sur le comportement sont calculés, avec tous les coefficients
+tools/                      découpe des manuels et fiches PDF (voir tools/README.md), tableau des coefficients (fx_table.js)
 ```
 
 C'est un site **100 % statique** : pas de serveur, pas de base de données, pas de dépendance. GitHub Pages publie le dépôt tel quel à chaque `git push`.
