@@ -33,12 +33,13 @@ Pour qu'un setup apparaisse chez tout le monde dans **Setups…**, il faut l'ajo
 
 ## XRAY XP10
 
-Fiche de réglage interactive pour la XRAY XP10 (pan-car 1/10), sur le même modèle. Première version : les schémas du manuel sont en cours d'ajout.
+Fiche de réglage interactive pour la XRAY XP10 (pan-car 1/10), sur le même modèle.
 
 👉 **https://a201301.github.io/rc-setup/Xray-XP10/xp10-setup.html**
 
 - Tous les réglages de la fiche XRAY officielle, avec le **setup de base XRAY** comme référence (lu directement dans la fiche « basic »).
 - Effet en direct sur le comportement : les sens marqués « Manuel » viennent du manuel XRAY X10'26 & XP10, les autres sont des règles générales de pan-car.
+- Schémas du manuel XRAY pour chaque réglage concerné, avec la page du manuel.
 - Conseils du manuel selon l'adhérence (renfort avant, raideur du châssis, huile des pivots).
 - Fiche XRAY remplie automatiquement, à imprimer ou à télécharger.
 

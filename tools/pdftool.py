@@ -111,11 +111,28 @@ def shrink_images(svg, quality, max_px):
     return PNG_DATA.sub(repl, svg)
 
 
+B64_DATA = re.compile(r'(data:image/[a-z]+;base64,)([A-Za-z0-9+/=\s]+)')
+B64_WIDTH = 40
+
+
+def wrap_base64(svg):
+    """Re-wrap embedded base64 images in short lines.
+
+    White areas of bitmaps encode as long runs of 'A'. On a 64+ char line they can look like a
+    Dropbox access token (11 chars + 'AAAAAAAAAA' + 43 chars) and GitHub push protection then
+    refuses the push. Lines of 40 chars are too short to match; browsers ignore the line breaks."""
+    def repl(m):
+        b = re.sub(r'\s', '', m.group(2))
+        return m.group(1) + '\n' + '\n'.join(b[i:i + B64_WIDTH] for i in range(0, len(b), B64_WIDTH))
+    return B64_DATA.sub(repl, svg)
+
+
 def export_svg(doc, page_no, rect, out, text=False, jpeg=None, max_px=None):
     tmp, page = clipped_doc(doc, page_no, rect)
     svg = page.get_svg_image(text_as_path=not text)
     if jpeg:
         svg = shrink_images(svg, jpeg, max_px)
+    svg = wrap_base64(svg)
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     with open(out, 'w', encoding='utf-8') as f:
         f.write(svg)

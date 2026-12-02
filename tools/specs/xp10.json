@@ -1,9 +1,340 @@
 {
-  "pdf": "../../Xray-XP10/doc/x10_2026_manual_v01_low.pdf",
-  "out": "../../Xray-XP10/svg",
-  "defaults": {"format": "svg", "jpeg": 82},
-  "figs": [
-    {"name": "f_spring", "page": 6, "rect": [405, 500, 557, 602], "note": "Front coil springs table (manual p.6)"},
-    {"name": "camber_kp", "page": 6, "rect": [384, 440, 557, 498], "note": "Camber kingpin axles 0.5° / 1° / 1.5° (manual p.6)"}
-  ]
+ "pdf": "../../Xray-XP10/doc/x10_2026_manual_v01_low.pdf",
+ "out": "../../Xray-XP10/svg",
+ "defaults": {
+  "format": "svg",
+  "jpeg": 82
+ },
+ "figs": [
+  {
+   "name": "camber_kp",
+   "page": 6,
+   "rect": [
+    384,
+    440,
+    557,
+    498
+   ],
+   "note": "Camber kingpin axles 0.5° / 1° / 1.5° (manual p.6)"
+  },
+  {
+   "name": "caster",
+   "page": 7,
+   "rect": [
+    225,
+    575,
+    440,
+    795
+   ],
+   "note": "Caster adjustment: shims under the front ball and caster table (manual p.7)"
+  },
+  {
+   "name": "wheelbase",
+   "page": 7,
+   "rect": [
+    445,
+    575,
+    560,
+    800
+   ],
+   "note": "Short / long wheelbase front arm positions (manual p.7)"
+  },
+  {
+   "name": "rh_shims",
+   "page": 7,
+   "rect": [
+    112,
+    655,
+    225,
+    800
+   ],
+   "note": "Ride height shims under the arms (manual p.7)"
+  },
+  {
+   "name": "f_brace",
+   "page": 8,
+   "rect": [
+    85,
+    44,
+    565,
+    330
+   ],
+   "note": "Front suspension flex: soft / medium / stiff brace (manual p.8)"
+  },
+  {
+   "name": "w_axle",
+   "page": 8,
+   "rect": [
+    100,
+    515,
+    280,
+    640
+   ],
+   "note": "Front wheel axle 1 mm less trail #375222 (manual p.8)"
+  },
+  {
+   "name": "bump_steer",
+   "page": 8,
+   "rect": [
+    318,
+    382,
+    557,
+    478
+   ],
+   "note": "Bump steer shim under the steering link ball (manual p.8)"
+  },
+  {
+   "name": "ackermann",
+   "page": 8,
+   "rect": [
+    105,
+    655,
+    555,
+    782
+   ],
+   "note": "Steering block Ackermann holes: outside / inside (manual p.8)"
+  },
+  {
+   "name": "camber",
+   "page": 9,
+   "rect": [
+    85,
+    280,
+    565,
+    460
+   ],
+   "note": "Camber kingpin axles 0.5 / 1 / 1.5 degrees (manual p.9)"
+  },
+  {
+   "name": "droop_shims",
+   "page": 10,
+   "rect": [
+    338,
+    295,
+    557,
+    560
+   ],
+   "note": "Kingpin shims above / below the steering block: front droop and ride height (manual p.10)"
+  },
+  {
+   "name": "kp_oil",
+   "page": 10,
+   "rect": [
+    280,
+    568,
+    557,
+    800
+   ],
+   "note": "Kingpin oil by traction and front damping setting (manual p.10)"
+  },
+  {
+   "name": "f_spring",
+   "page": 10,
+   "rect": [
+    100,
+    615,
+    257,
+    800
+   ],
+   "note": "Front coil springs table and softer / harder springs (manual p.10)"
+  },
+  {
+   "name": "pod_angle",
+   "page": 12,
+   "rect": [
+    88,
+    205,
+    565,
+    390
+   ],
+   "note": "Pod angle: anti-squat / straight / pro-squat (manual p.12)"
+  },
+  {
+   "name": "pivot",
+   "page": 14,
+   "rect": [
+    85,
+    44,
+    565,
+    250
+   ],
+   "note": "Pivot mounting: rearward / middle / forward (manual p.14)"
+  },
+  {
+   "name": "roll_center",
+   "page": 14,
+   "rect": [
+    30,
+    268,
+    565,
+    600
+   ],
+   "note": "Rear roll center: lower / standard / higher (manual p.14)"
+  },
+  {
+   "name": "pod_link",
+   "page": 15,
+   "rect": [
+    405,
+    300,
+    560,
+    505
+   ],
+   "note": "Pod linkage position: outer / middle (manual p.15)"
+  },
+  {
+   "name": "link_shims",
+   "page": 15,
+   "rect": [
+    85,
+    545,
+    565,
+    800
+   ],
+   "note": "Pod linkage angle: 0 / 2 / 4 mm shims (manual p.15)"
+  },
+  {
+   "name": "bump_spring",
+   "page": 16,
+   "rect": [
+    106,
+    44,
+    565,
+    370
+   ],
+   "note": "Rear bump spring: conical-progressive / straight-linear (manual p.16)"
+  },
+  {
+   "name": "side_springs",
+   "page": 16,
+   "rect": [
+    98,
+    680,
+    242,
+    795
+   ],
+   "note": "Side springs table (manual p.16)"
+  },
+  {
+   "name": "side_oil",
+   "page": 18,
+   "rect": [
+    255,
+    44,
+    565,
+    290
+   ],
+   "note": "Side tube oil and HUDY oils (manual p.18)"
+  },
+  {
+   "name": "ecc_bush",
+   "page": 20,
+   "rect": [
+    372,
+    46,
+    565,
+    135
+   ],
+   "note": "Rear axle eccentric bushings (manual p.20)"
+  },
+  {
+   "name": "rear_width",
+   "page": 20,
+   "rect": [
+    140,
+    222,
+    565,
+    285
+   ],
+   "note": "Rear track-width centring (manual p.20)"
+  },
+  {
+   "name": "diff",
+   "page": 20,
+   "rect": [
+    468,
+    700,
+    565,
+    800
+   ],
+   "note": "Ball diff nut tightness (manual p.20)"
+  },
+  {
+   "name": "flex",
+   "page": 24,
+   "rect": [
+    88,
+    512,
+    565,
+    795
+   ],
+   "note": "Chassis flex: soft / medium / medium stiff / stiff side brace points (manual p.24)"
+  },
+  {
+   "name": "shock_angle",
+   "page": 25,
+   "rect": [
+    88,
+    288,
+    565,
+    448
+   ],
+   "note": "Center shock angle: more / less (manual p.25)"
+  },
+  {
+   "name": "servo_saver",
+   "page": 25,
+   "rect": [
+    88,
+    576,
+    565,
+    800
+   ],
+   "note": "Servo saver, Ackermann setting and HUDY alu servo savers (manual p.25)"
+  },
+  {
+   "name": "shock_set",
+   "page": 25,
+   "rect": [
+    396,
+    56,
+    565,
+    194
+   ],
+   "note": "Optional #378003 shock absorber set and springs (manual p.25)"
+  },
+  {
+   "name": "servo_mount",
+   "page": 26,
+   "rect": [
+    88,
+    44,
+    565,
+    250
+   ],
+   "note": "Fixed / floating servo mount (manual p.26)"
+  },
+  {
+   "name": "battery",
+   "page": 30,
+   "rect": [
+    88,
+    370,
+    565,
+    800
+   ],
+   "note": "Battery type and backstops (manual p.30)"
+  },
+  {
+   "name": "f_width",
+   "page": 31,
+   "rect": [
+    150,
+    590,
+    368,
+    800
+   ],
+   "note": "Front track-width (manual p.31)"
+  }
+ ]
 }
