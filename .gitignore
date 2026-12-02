@@ -1,7 +1,8 @@
 .DS_Store
-tools/
+tools/.venv/
+tools/out/
 Roche-P10Evo/*.pdf
 Roche-P10Evo/*.jpg
 Roche-P10Evo/doc/
-Xray XP10/doc/
+Xray-XP10/doc/
 .claude/worktrees/
