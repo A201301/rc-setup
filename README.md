@@ -74,6 +74,7 @@ Xray-XP10/
 │   └── figs.js             légendes des schémas
 ├── svg/                    fiche XRAY vierge et schémas du manuel (extraits avec tools/)
 └── doc/                    manuel, fiche vierge et fiche « basic » en PDF (non publiés, ignorés par Git)
+fonts/                      police Lato (hébergée localement, licence OFL)
 docs/modele-des-effets.md   comment les effets sur le comportement sont calculés, avec tous les coefficients
 tools/                      découpe des manuels et fiches PDF (voir tools/README.md), tableau des coefficients (fx_table.js)
 ```

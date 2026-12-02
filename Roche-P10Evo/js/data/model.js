@@ -30,7 +30,7 @@ const SECTIONS=[
   {id:'track',l:'Track',t:'text'},
   {id:'event',l:'Event',t:'text'},
   {id:'condition',l:'Surface',t:'opt',opts:[{v:'carpet',l:'Carpet'},{v:'asphalt',l:'Asphalt'}],info:'Track surface. Recorded for reference.'},
-  {id:'traction',l:'Traction',t:'opt',cls:'span2',opts:[{v:'5',l:'High'},{v:'4',l:'▲'},{v:'3',l:'Mid'},{v:'2',l:'▼'},{v:'1',l:'Low'}],
+  {id:'traction',l:'Traction',t:'opt',cls:'span2',opts:[{v:'5',l:'High'},{v:'4',l:'Med-high'},{v:'3',l:'Mid'},{v:'2',l:'Med-low'},{v:'1',l:'Low'}],
    info:'Track grip level. Used for the manual tips in the side panel (upper deck screws, battery layout).'},
   {id:'air',l:'Air temp',t:'num',unit:'°C',step:1},
   {id:'ttemp',l:'Track temp',t:'num',unit:'°C',step:1},

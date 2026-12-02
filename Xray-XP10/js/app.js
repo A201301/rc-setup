@@ -612,7 +612,8 @@ function renderNav(){const n=$('#secnav'); n.innerHTML=''; const inn=el('div','i
   SECTIONS.forEach(s=>{const b=el('button','sn',esc(T(NAV[s.id]||s.title))+'<i id="nb-'+s.id+'"></i>'); b.type='button'; b.dataset.sec=s.id;
     b.onclick=()=>{if(collapsed.has(s.id)) setCollapsed(s.id,false); $('#sec-'+s.id).scrollIntoView({behavior:'smooth',block:'start'});}; inn.append(b);});}
 function setStick(){const top=$('header.top'), sticky=getComputedStyle(top).position==='sticky', th=sticky?top.offsetHeight:0;
-  document.documentElement.style.setProperty('--toph',th+'px'); document.documentElement.style.setProperty('--stick',(th+$('#secnav').offsetHeight)+'px');}
+  const nav=$('#secnav'), navH=getComputedStyle(nav).position==='fixed'?0:nav.offsetHeight; /* fixed = left sidebar on wide screens */
+  document.documentElement.style.setProperty('--toph',th+'px'); document.documentElement.style.setProperty('--stick',(th+navH)+'px');}
 let navRaf=0;
 function trackSection(){navRaf=0; const y=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stick'))||0)+24; let cur=SECTIONS[0].id;
   SECTIONS.forEach(s=>{const c=$('#sec-'+s.id); if(c&&c.getBoundingClientRect().top<=y) cur=s.id;});
