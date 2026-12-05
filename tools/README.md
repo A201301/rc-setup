@@ -56,6 +56,17 @@ tools/.venv/bin/python tools/pdftool.py batch tools/specs/xp10.json --only f_spr
 
 Les chemins sont relatifs au fichier JSON. Chaque section peut changer `format` (`svg`, `png`, `jpg`), `jpeg`, `max_px`, `dpi` ou `text`.
 
+## Garder seulement un dessin (vue de dessus de l'aide-mémoire)
+
+Sur la fiche vierge XRAY, la voiture vue de dessus est dessinée en traits gris fins (`#575756`), et tout ce que la fiche ajoute (cadres, textes, flèches, contours épais) est en noir. `--keep-stroke` ne garde que les traits d'une couleur et les fusionne en un seul tracé (fichier bien plus léger) :
+
+```sh
+tools/.venv/bin/python tools/pdftool.py svg Xray-XP10/doc/x10_2026_set_up_sheet_blank.pdf 1 246,612,556,785 out.svg --keep-stroke '#575756'
+tools/.venv/bin/python tools/pdftool.py batch tools/specs/xp10-topview.json
+```
+
+Dans un fichier JSON, `keep_stroke` fait la même chose, et `mirror` (liste de `[x0, y0, x1, y1, axe_y]` en points PDF) recopie en miroir ce qui est dans le rectangle, par rapport à la ligne horizontale `y = axe_y` : la fiche ne dessine qu'une roue avant, l'autre est recopiée ainsi. Les traits déjà présents là où tombe la copie sont coupés. Les découpes et masques du PDF sont ignorés : vérifier qu'ils ne font que limiter à la page avant d'utiliser l'option sur un autre dessin.
+
 ## Bon à savoir
 
 - Les manuels XRAY dessinent les pièces en **images** (rendus 3D), avec textes, cotes et tableaux en vectoriel : un SVG extrait contient donc les deux. Le manuel Roche était entièrement vectoriel.

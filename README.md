@@ -43,6 +43,7 @@ Fiche de réglage interactive pour la XRAY XP10 (pan-car 1/10), sur le même mod
 - Schémas du manuel XRAY pour chaque réglage concerné, avec la page du manuel.
 - Conseils du manuel selon l'adhérence (renfort avant, raideur du châssis, huile des pivots).
 - Fiche XRAY remplie automatiquement, à imprimer ou à télécharger.
+- **Aide-mémoire** ([`cheatsheet.html`](https://a201301.github.io/rc-setup/Xray-XP10/cheatsheet.html)) : l'effet de chaque réglage sur une seule page, avec la voiture vue de dessus, à imprimer en A4.
 
 ## Organisation du projet
 
@@ -65,6 +66,7 @@ Roche-P10Evo/
 └── doc/                    manuel et fiche vierge en PDF (non publiés, ignorés par Git)
 Xray-XP10/
 ├── xp10-setup.html         la page (même structure que la Roche)
+├── cheatsheet.html         aide-mémoire des réglages (page autonome, même modèle que la Roche)
 ├── css/, js/app.js, js/i18n/fr.js   copiés de la Roche puis adaptés
 ├── js/data/
 │   ├── model.js            réglages, effets, conseils du manuel XRAY
@@ -73,6 +75,7 @@ Xray-XP10/
 │   ├── presets.js          setups intégrés (dont le réglage d'origine du manuel)
 │   └── figs.js             légendes des schémas
 ├── svg/                    fiche XRAY vierge et schémas du manuel (extraits avec tools/)
+├── img/top-view.svg        vue de dessus tirée de la fiche vierge, nettoyée (aide-mémoire)
 └── doc/                    manuel, fiche vierge et fiche « basic » en PDF (non publiés, ignorés par Git)
 fonts/                      police Lato (hébergée localement, licence OFL)
 docs/modele-des-effets.md   comment les effets sur le comportement sont calculés, avec tous les coefficients

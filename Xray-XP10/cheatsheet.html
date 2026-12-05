@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aide-mémoire de réglage — XRAY XP10</title>
+<meta name="description" content="Aide-mémoire de réglage pour la XRAY XP10 : l'effet de chaque réglage sur le comportement, sur une seule page à imprimer.">
+<link rel="icon" type="image/svg+xml" href="../Roche-P10Evo/svg/favicon.svg">
+<script>
+/* Same theme choice as the setup page (auto / light / dark). */
+try{const t=JSON.parse(localStorage.getItem('xp10.theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<style>
+@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/lato-400.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/lato-700.woff2) format('woff2')}
+/* Look and feel after the Sakai template (PrimeNG, Aura preset), as on the setup page. */
+:root{
+  --bg:#f1f5f9; --surface:#ffffff; --surface2:#f8fafc; --ink:#334155; --muted:#64748b; --line:#e2e8f0;
+  --accent:#059669; --accent-text:#047857; --accent-soft:#ecfdf5; --accent-ink:#ffffff;
+  --pos:#0284c7; --neg:#ea580c;
+  --car-body:#e2e8f0; --car-zone:#cbd5e1; --car-line:#94a3b8; --tyre:#334155;
+  --shadow:none;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#09090b; --surface:#18181b; --surface2:#202023; --ink:#f4f4f5; --muted:#a1a1aa; --line:#3f3f46;
+    --accent:#34d399; --accent-text:#34d399; --accent-soft:rgba(52,211,153,.13); --accent-ink:#09090b;
+    --pos:#38bdf8; --neg:#fb923c;
+    --car-body:#27272a; --car-zone:#3f3f46; --car-line:#71717a; --tyre:#52525b;
+    --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#09090b; --surface:#18181b; --surface2:#202023; --ink:#f4f4f5; --muted:#a1a1aa; --line:#3f3f46;
+  --accent:#34d399; --accent-text:#34d399; --accent-soft:rgba(52,211,153,.13); --accent-ink:#09090b;
+  --pos:#38bdf8; --neg:#fb923c;
+  --car-body:#27272a; --car-zone:#3f3f46; --car-line:#71717a; --tyre:#52525b;
+  --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'Lato',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:var(--accent-text)}
+a:focus-visible,button:focus-visible,.pin:focus-visible{outline:1px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* top bar, same look as the setup page */
+.top{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1640px;margin:0 auto;padding:0 2rem;min-height:4rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top h1{font-size:1.5rem;letter-spacing:-.01em;font-weight:700;margin-right:auto}
+.top h1 b{color:var(--accent-text)}
+.top h1 span{color:var(--muted);font-size:13px;font-weight:400;letter-spacing:0;margin-left:8px}
+.btn{border:1px solid var(--line);background:var(--line);border-radius:6px;padding:.5rem 1rem;cursor:pointer;font:inherit;font-size:13px;color:inherit;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+
+/* sheet layout: front | centre | rear */
+.sheet{max-width:1640px;margin:0 auto;padding:16px;display:grid;grid-template-columns:2fr 1.85fr 2fr;gap:14px;align-items:start}
+.zone h2,.center h2{font-size:.857rem;font-weight:700;text-transform:uppercase;color:var(--ink);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.zone h2::after,.center h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+.cols{columns:2;column-gap:10px}
+.cols .b{break-inside:avoid;margin-bottom:10px}
+.center{display:flex;flex-direction:column;gap:10px}
+.center .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* setting box */
+.b{background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.b h3{display:flex;align-items:center;gap:7px;padding:8px 10px 4px;font-size:13px;font-weight:700}
+.n{flex:none;display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:800;font-style:normal}
+.src{margin-left:auto;flex:none;font-size:10px;font-weight:700;border-radius:4px;padding:1px 6px;border:1px solid transparent;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.src.m{background:var(--accent-soft);color:var(--accent-text)}
+.rows{padding:4px 10px 9px;display:flex;flex-direction:column;gap:3px}
+.r{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:baseline}
+.k{font-weight:800;font-size:11px;min-width:17px;text-align:center;border-radius:4px;padding:0 4px;line-height:16px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.k.p{color:var(--pos);border-color:color-mix(in srgb,var(--pos) 45%,transparent)}
+.k.m{color:var(--neg);border-color:color-mix(in srgb,var(--neg) 45%,transparent)}
+.kit{color:var(--muted);font-size:11px;padding-top:2px}
+.kit b{color:var(--ink);font-weight:600}
+.b.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow)}
+
+/* car */
+.car{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:8px 8px 4px}
+.car svg{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.pin{cursor:pointer}
+.pin circle{fill:var(--accent);stroke:#fff;stroke-width:5}
+.pin text{fill:var(--accent-ink);font-size:34px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin.hl circle{fill:var(--ink)}
+.pin.hl text{fill:var(--surface)}
+.cap{color:var(--muted);font-size:11px;text-align:center;padding:2px 0 4px}
+
+/* legend and symptom table */
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:8px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--muted);align-items:center}
+.legend > span{display:inline-flex;align-items:center;gap:5px}
+.legend .src{margin:0}
+.sym{width:100%;border-collapse:collapse;font-size:12px}
+.sym th{text-align:left;font-weight:700;padding:5px 8px 5px 0;vertical-align:top;width:36%}
+.sym td{padding:5px 0;vertical-align:top}
+.sym tr+tr th,.sym tr+tr td{border-top:1px solid var(--line)}
+.sym .n{width:16px;height:16px;font-size:9.5px;vertical-align:-3px;margin-right:1px}
+.foot{max-width:1640px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:11.5px}
+
+@media (max-width:1180px){
+  .sheet{grid-template-columns:1fr 1fr}
+  .center{grid-column:1 / -1;order:-1;display:grid;grid-template-columns:1.3fr 1fr;align-items:start}
+  .center > h2{grid-column:1 / -1}
+  .cols{columns:1}
+}
+@media (max-width:720px){
+  .sheet{grid-template-columns:1fr;padding:10px}
+  .center{display:flex}
+  .center .grid2{grid-template-columns:1fr}
+  /* phone: the symptom guide comes right under the car, before the chassis boxes */
+  .center>.symbox{order:1}
+  .center>.grid2{order:2}
+  .center>.legend{order:3}
+  .top h1 span{display:none}
+}
+
+/* print: one A4 landscape page, light colours */
+@page{size:A4 landscape;margin:6mm}
+@media print{
+  :root,:root[data-theme]{--bg:#fff;--surface:#fff;--surface2:#f1f5f9;--ink:#1e293b;--muted:#475569;--line:#cbd5e1;
+    --accent:#059669;--accent-text:#047857;--accent-soft:transparent;--accent-ink:#fff;--pos:#0369a1;--neg:#c2410c;
+    --car-body:#eef2f6;--car-zone:#d5dbe3;--car-line:#7c8796;--tyre:#334155;--shadow:none;color-scheme:light}
+  html,body{background:#fff;font-size:6.6pt;line-height:1.28;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.noprint{display:none}
+  .sheet{max-width:none;padding:0;gap:2.2mm;grid-template-columns:2fr 2.05fr 2fr}
+  .center{grid-column:auto;order:0;display:flex}
+  .cols{columns:2;column-gap:2mm}
+  .cols .b{margin-bottom:1.6mm}
+  .center,.center .grid2{gap:1.6mm}
+  .center .grid2{grid-template-columns:1fr 1fr}
+  .b,.car,.box{border-radius:4px}
+  .b h3{font-size:7.2pt;padding:.7mm 1.6mm}
+  .rows{padding:.9mm 1.6mm 1.1mm;gap:.45mm}
+  .k{font-size:6.4pt;line-height:1.35;min-width:3.2mm}
+  .kit{font-size:6.2pt;padding-top:0}
+  .n{width:3.6mm;height:3.6mm;font-size:6pt}
+  .src{font-size:5.8pt;padding:0 1.4mm}
+  .zone h2,.center h2{font-size:6.4pt;margin-bottom:1.2mm}
+  .car{padding:1mm}
+  .cap,.legend{font-size:6.2pt}
+  .cap{display:none}
+  .sym{font-size:6.3pt}
+  .sym th{width:30%}
+  .legend{gap:.6mm 3mm}
+  .sym th,.sym td{padding:.6mm .8mm .6mm 0}
+  .sym .n{width:3mm;height:3mm;font-size:5.4pt}
+  .box{padding:1.2mm 1.8mm}
+  .foot{max-width:none;padding:1mm 0 0;font-size:5.8pt}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <h1>XRAY <b>XP10</b> · Aide-mémoire <span>L'effet de chaque réglage, sur une page</span></h1>
+    <a class="btn" href="../index.html">Accueil</a>
+    <a class="btn" href="xp10-setup.html">Fiche de réglage</a>
+    <button class="btn primary" type="button" onclick="print()">Imprimer</button>
+  </div>
+</header>
+
+<main class="sheet">
+
+  <!-- ================= FRONT ================= -->
+  <section class="zone">
+    <h2>Avant</h2>
+    <div class="cols">
+      <article class="b" data-n="1"><h3><i class="n">1</i>Ressorts avant<span class="src m">Manuel p.10</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus durs : plus réactif, plus de direction initiale. Forte adhérence, piste lisse.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus souples : plus facile sur les bosses, plus de direction en milieu de virage.</span></div>
+        <p class="kit">Or C=1,5-1,7 · argent 1,8-2,0 · noir 2,1-2,3 · kit <b>noir</b></p></div></article>
+
+      <article class="b" data-n="2"><h3><i class="n">2</i>Huile des pivots<span class="src m">Manuel p.10</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus épaisse : plus stable et plus facile, moins réactif, moins de vitesse en courbe. Forte adhérence.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus fluide : plus réactif, plus de vitesse en courbe, plus difficile. Faible adhérence.</span></div>
+        <p class="kit">Manuel : <b>7K–10K</b> faible adhérence · <b>15K–30K</b> forte · kit <b>10K</b></p></div></article>
+
+      <article class="b" data-n="3"><h3><i class="n">3</i>Chasse<span class="src m">Manuel p.7</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de grip avant, surtout à l'accélération. Risque de «&nbsp;traction roll&nbsp;».</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins de grip avant à l'accélération, moins de risque de se retourner.</span></div>
+        <p class="kit">Cales sous la rotule avant : <b>2 mm</b> d'écart avant − arrière = <b>3°</b></p></div></article>
+
+      <article class="b" data-n="4"><h3><i class="n">4</i>Carrossage<span class="src m">Manuel p.9</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de direction, mais voiture plus difficile.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins de direction, plus facile, évite le «&nbsp;traction roll&nbsp;».</span></div>
+        <p class="kit">Pivots coudés 0,5° / 1° / 1,5°, point vers l'extérieur · kit <b>1° (3 points)</b></p></div></article>
+
+      <article class="b" data-n="5"><h3><i class="n">5</i>Débattement AV<span class="src m">Manuel p.10</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Moins réactif au début, plus de grip avant en milieu de virage, moins précis. Faible adhérence, asphalte.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins de roulis, change de direction plus vite. Forte adhérence.</span></div>
+        <p class="kit">Cales entre fusée et ressort</p></div></article>
+
+      <article class="b" data-n="6"><h3><i class="n">6</i>Garde au sol AV<span class="src m">Manuel p.10</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus haute : plus stable, mieux sur les bosses, moins réactif.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus basse : plus réactif. Manuel : la plus basse possible, sauf piste très bosselée.</span></div></div></article>
+
+      <article class="b" data-n="7"><h3><i class="n">7</i>Cale bump-steer<span class="src m">Manuel p.8</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus épaisse : moins de direction en courbe, plus facile.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus fine : plus de direction en courbe.</span></div>
+        <p class="kit">Sous la rotule de biellette de direction · kit <b>2 mm</b></p></div></article>
+
+      <article class="b" data-n="8"><h3><i class="n">8</i>Renfort avant<span class="src m">Manuel p.8</span></h3><div class="rows">
+        <div class="r"><span class="k">Raide</span><span>2 renforts : réactivité maximale, moins de grip mécanique. Forte adhérence.</span></div>
+        <div class="r"><span class="k">Souple</span><span>Sans renfort : moins réactif à l'entrée, plus de grip mécanique. Faible adhérence, asphalte.</span></div>
+        <p class="kit">kit <b>moyen (1 renfort)</b>, pour la plupart des conditions</p></div></article>
+
+      <article class="b" data-n="9"><h3><i class="n">9</i>Axe de roue avant<span class="src m">Manuel p.8</span></h3><div class="rows">
+        <div class="r"><span class="k">−1 mm</span><span>Axe à chasse dynamique réduite : libère la voiture, moins de grip avant, plus de vitesse en courbe.</span></div>
+        <p class="kit">kit <b>axe standard</b></p></div></article>
+
+      <article class="b" data-n="10"><h3><i class="n">10</i>Ackermann<span class="src m">Manuel p.8</span></h3><div class="rows">
+        <div class="r"><span class="k">Int.</span><span>Trou intérieur : moins agressif, plus facile, moins de grip avant.</span></div>
+        <div class="r"><span class="k">Ext.</span><span>Trou extérieur : plus agressif, plus de grip avant.</span></div>
+        <div class="r"><span class="k">Alu</span><span>Sauve-servo alu : plus rigide, meilleure réponse (p.25).</span></div>
+        <p class="kit">Trou de biellette sur la fusée · kit <b>intérieur</b></p></div></article>
+
+      <article class="b" data-n="11"><h3><i class="n">11</i>Ouverture<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus d'ouverture : entrée plus vive, moins stable en ligne droite.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins d'ouverture : entrée plus calme, plus stable.</span></div></div></article>
+    </div>
+  </section>
+
+  <!-- ================= CENTRE ================= -->
+  <section class="center">
+    <h2>Châssis</h2>
+    <figure class="car">
+      <svg viewBox="0 0 1550 865" role="img" aria-label="Vue de dessus de la XRAY XP10 tirée de la fiche de réglage XRAY, avant à gauche, avec les repères numérotés des réglages">
+        <image href="img/top-view.svg" x="0" y="0" width="1550" height="865"/>
+        <g class="pin" data-n="1"><circle cx="346" cy="190" r="30"/><text x="346" y="190">1</text></g>
+        <g class="pin" data-n="2"><circle cx="346" cy="675" r="30"/><text x="346" y="675">2</text></g>
+        <g class="pin" data-n="3"><circle cx="270" cy="230" r="30"/><text x="270" y="230">3</text></g>
+        <g class="pin" data-n="4"><circle cx="342" cy="105" r="30"/><text x="342" y="105">4</text></g>
+        <g class="pin" data-n="5"><circle cx="412" cy="215" r="30"/><text x="412" y="215">5</text></g>
+        <g class="pin" data-n="6"><circle cx="240" cy="430" r="30"/><text x="240" y="430">6</text></g>
+        <g class="pin" data-n="7"><circle cx="386" cy="600" r="30"/><text x="386" y="600">7</text></g>
+        <g class="pin" data-n="8"><circle cx="300" cy="520" r="30"/><text x="300" y="520">8</text></g>
+        <g class="pin" data-n="9"><circle cx="342" cy="750" r="30"/><text x="342" y="750">9</text></g>
+        <g class="pin" data-n="10"><circle cx="410" cy="425" r="30"/><text x="410" y="425">10</text></g>
+        <g class="pin" data-n="11"><circle cx="200" cy="110" r="30"/><text x="200" y="110">11</text></g>
+        <g class="pin" data-n="12"><circle cx="238" cy="305" r="30"/><text x="238" y="305">12</text></g>
+        <g class="pin" data-n="13"><circle cx="700" cy="255" r="30"/><text x="700" y="255">13</text></g>
+        <g class="pin" data-n="14"><circle cx="200" cy="760" r="30"/><text x="200" y="760">14</text></g>
+        <g class="pin" data-n="14"><circle cx="1410" cy="770" r="30"/><text x="1410" y="770">14</text></g>
+        <g class="pin" data-n="15"><circle cx="1410" cy="100" r="30"/><text x="1410" y="100">15</text></g>
+        <g class="pin" data-n="16"><circle cx="1475" cy="432" r="30"/><text x="1475" y="432">16</text></g>
+        <g class="pin" data-n="17"><circle cx="1152" cy="497" r="30"/><text x="1152" y="497">17</text></g>
+        <g class="pin" data-n="18"><circle cx="1152" cy="361" r="30"/><text x="1152" y="361">18</text></g>
+        <g class="pin" data-n="19"><circle cx="1000" cy="222" r="30"/><text x="1000" y="222">19</text></g>
+        <g class="pin" data-n="20"><circle cx="1055" cy="426" r="30"/><text x="1055" y="426">20</text></g>
+        <g class="pin" data-n="21"><circle cx="1205" cy="430" r="30"/><text x="1205" y="430">21</text></g>
+        <g class="pin" data-n="22"><circle cx="1000" cy="625" r="30"/><text x="1000" y="625">22</text></g>
+        <g class="pin" data-n="23"><circle cx="1216" cy="602" r="30"/><text x="1216" y="602">23</text></g>
+        <g class="pin" data-n="24"><circle cx="1340" cy="640" r="30"/><text x="1340" y="640">24</text></g>
+        <g class="pin" data-n="25"><circle cx="1382" cy="282" r="30"/><text x="1382" y="282">25</text></g>
+        <g class="pin" data-n="26"><circle cx="1318" cy="432" r="30"/><text x="1318" y="432">26</text></g>
+      </svg>
+      <figcaption class="cap">Vue de dessus de la fiche de réglage XRAY, avant à gauche. Survolez un repère ou un encadré pour les relier.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <article class="b" data-n="12"><h3><i class="n">12</i>Empattement<span class="src m">Manuel p.7</span></h3><div class="rows">
+        <div class="r"><span class="k">Court</span><span>Bras en position arrière : tourne mieux. Pistes serrées.</span></div>
+        <div class="r"><span class="k">Long</span><span>Bras en position avant : plus stable, plus facile. Grandes pistes.</span></div>
+        <p class="kit">kit <b>standard</b></p></div></article>
+
+      <article class="b" data-n="13"><h3><i class="n">13</i>Raideur du châssis<span class="src m">Manuel p.24</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de points de renforts latéraux : plus stable, moins de roulis, moins de grip.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins de points : plus de grip mécanique.</span></div>
+        <p class="kit">Manuel : <b>sans renfort</b> faible adhérence · <b>milieu + arrière</b> le plus courant · <b>4 points</b> moquette</p></div></article>
+
+      <article class="b" data-n="14"><h3><i class="n">14</i>Largeurs de voie<span class="src m">Manuel p.31</span></h3><div class="rows">
+        <div class="r"><span class="k p">AV +</span><span>Plus large : plus facile, moins de direction, moins réactif.</span></div>
+        <div class="r"><span class="k m">AV −</span><span>Plus étroit : plus de direction, plus réactif, plus difficile.</span></div>
+        <div class="r"><span class="k">AR</span><span>Plus large : plus stable (général).</span></div>
+        </div></article>
+
+      <article class="b" data-n="15"><h3><i class="n">15</i>Pneus<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k">AV</span><span>Plus d'additif (temps, surface) : plus de direction.</span></div>
+        <div class="r"><span class="k">AR</span><span>Plus d'additif : plus de motricité ; moins : plus de direction.</span></div>
+        <div class="r"><span class="k">Ø AR</span><span>Plus grand : développement plus long.</span></div></div></article>
+    </div>
+
+    <div class="box symbox">
+      <table class="sym">
+        <tr><th>Manque de direction en entrée</th><td><i class="n">1</i> ressorts + durs · <i class="n">2</i> huile + fluide · <i class="n">10</i> trou ext. · <i class="n">11</i> + d'ouverture · <i class="n">12</i> court · <i class="n">17</i> + de cales · <i class="n">18</i> pivot arrière</td></tr>
+        <tr><th>Sous-vire en milieu de virage</th><td><i class="n">1</i> ressorts + souples · <i class="n">4</i> + de carrossage · <i class="n">5</i> + de débattement · <i class="n">7</i> cale + fine · <i class="n">19</i> − de cales AV · <i class="n">15</i> + d'additif AV</td></tr>
+        <tr><th>Pas de direction à l'accélération</th><td><i class="n">3</i> + de chasse · <i class="n">16</i> anti-squat · <i class="n">20</i> + de cale AR · <i class="n">21</i> ressort + raide · <i class="n">25</i> diff + libre</td></tr>
+        <tr><th>Manque de motricité</th><td><i class="n">16</i> pro-squat · <i class="n">17</i> sans cale · <i class="n">18</i> pivot avant · <i class="n">22</i> huile + fluide · <i class="n">23</i> ressorts + souples · <i class="n">25</i> diff + serré</td></tr>
+        <tr><th>Nerveux, difficile à piloter</th><td><i class="n">2</i> huile + épaisse · <i class="n">8</i> renfort + souple · <i class="n">12</i> long · <i class="n">14</i> voie AV + large · <i class="n">19</i> ext. · <i class="n">21</i> ressort droit</td></tr>
+        <tr><th>Se retourne (traction roll)</th><td><i class="n">3</i> − de chasse · <i class="n">4</i> − de carrossage · <i class="n">5</i> − de débattement</td></tr>
+      </table>
+    </div>
+
+    <div class="box legend">
+      <span><span class="k p">+</span> augmenter le réglage</span>
+      <span><span class="k m">−</span> le diminuer</span>
+      <span><span class="src m">Manuel p.X</span> sens donné par le manuel XRAY</span>
+      <span><span class="src">Général</span> règle générale de pan-car</span>
+      <span>Un changement à la fois.</span>
+    </div>
+  </section>
+
+  <!-- ================= REAR ================= -->
+  <section class="zone">
+    <h2>Arrière</h2>
+    <div class="cols">
+      <article class="b" data-n="16"><h3><i class="n">16</i>Angle du pod<span class="src m">Manuel p.12</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Écart plus grand (pro-squat) : plus de motricité, moins de direction à l'accélération.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus petit (anti-squat) : plus de direction à l'accélération.</span></div>
+        <p class="kit">Écart platine / pod · kit <b>3,5 mm = à plat</b></p></div></article>
+
+      <article class="b" data-n="17"><h3><i class="n">17</i>Centre de roulis AR<span class="src m">Manuel p.14</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de cales sous le support de pivot : centre plus haut, plus de rotation.</span></div>
+        <div class="r"><span class="k m">−</span><span>Sans cale : centre plus bas, plus de motricité et de roulis.</span></div>
+        <p class="kit">Inverse au-dessus du support arrière · kit <b>1 mm</b></p></div></article>
+
+      <article class="b" data-n="18"><h3><i class="n">18</i>Position du pivot<span class="src m">Manuel p.14</span></h3><div class="rows">
+        <div class="r"><span class="k">Arrière</span><span>Plus de direction initiale et de rotation. Forte adhérence.</span></div>
+        <div class="r"><span class="k">Avant</span><span>Le plus tolérant, garde la motricité.</span></div>
+        <p class="kit">kit <b>milieu</b> (cales de rotule 2 mm)</p></div></article>
+
+      <article class="b" data-n="19"><h3><i class="n">19</i>Biellettes latérales<span class="src m">Manuel p.15</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de cales AV : moins de direction en courbe, plus facile.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins de cales AV : plus de direction en courbe, plus difficile.</span></div>
+        <div class="r"><span class="k">Milieu</span><span>Plus inclinées : plus de direction en courbe. Ext. : plus facile.</span></div>
+        <p class="kit">kit <b>2 mm AV, 0 AR · ext.</b> · int. à éviter</p></div></article>
+
+      <article class="b" data-n="20"><h3><i class="n">20</i>Amorto central<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Huile plus épaisse : plus d'entrée, plus stable en transition.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus fluide : plus de motricité.</span></div>
+        <div class="r"><span class="k">Rebond</span><span>Plus de rebond : pod plaqué, plus de motricité.</span></div>
+        <div class="r"><span class="k">Angle</span><span>Plus de cale AR : plus de direction à l'accélération ; moins : plus stable (p.25).</span></div></div></article>
+
+      <article class="b" data-n="21"><h3><i class="n">21</i>Ressort arrière<span class="src m">Manuel p.16</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus raide : plus réactif, plus de direction à l'accélération.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus souple : moins réactif.</span></div>
+        <div class="r"><span class="k">Conique</span><span>Plus agressif, le plus rapide. Droit : plus neutre, plus facile.</span></div>
+        <p class="kit">kit <b>conique or C=1,7-1,8</b></p></div></article>
+
+      <article class="b" data-n="22"><h3><i class="n">22</i>Amorti latéral<span class="src m">Manuel p.18</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Huile plus épaisse : plus stable, moins de grip arrière. Forte adhérence.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus fluide : plus de grip arrière. Faible adhérence, asphalte.</span></div>
+        <p class="kit">Tubes latéraux · kit <b>10K</b></p></div></article>
+
+      <article class="b" data-n="23"><h3><i class="n">23</i>Ressorts latéraux<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus durs : moins de roulis, plus réactif, moins de grip arrière.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus souples : plus de roulis, plus de grip arrière.</span></div>
+        <div class="r"><span class="k">Préch.</span><span>Plus de précharge : réactions plus vives.</span></div>
+        <p class="kit">kit <b>C=1,2 noir</b></p></div></article>
+
+      <article class="b" data-n="24"><h3><i class="n">24</i>Garde au sol AR<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus haute : plus de grip arrière et d'entrée, moins réactif.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus basse : plus réactif.</span></div>
+        <div class="r"><span class="k">Débat.</span><span>Plus de débattement : plus de grip sur piste bosselée ou glissante.</span></div>
+        <p class="kit">Bagues excentriques (p.20) et précharge du ressort (p.16)</p></div></article>
+
+      <article class="b" data-n="25"><h3><i class="n">25</i>Diff et axe AR<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus serré : plus de motricité et de stabilité, moins de direction en sortie.</span></div>
+        <div class="r"><span class="k m">−</span><span>Plus libre : plus de direction en sortie.</span></div>
+        <div class="r"><span class="k">Acier</span><span>Axe acier (kit) : plus de motricité et de stabilité.</span></div>
+        <p class="kit">Serrer juste assez pour qu'il ne patine pas (p.20)</p></div></article>
+
+      <article class="b" data-n="26"><h3><i class="n">26</i>Pignon<span class="src">Général</span></h3><div class="rows">
+        <div class="r"><span class="k p">+</span><span>Plus de dents : plus de vitesse de pointe, moteur plus chaud.</span></div>
+        <div class="r"><span class="k m">−</span><span>Moins de dents : plus d'accélération, moteur plus frais.</span></div>
+        <p class="kit">Pas 64 · couronne 92 fournie</p></div></article>
+    </div>
+  </section>
+</main>
+
+<p class="foot">Effets indicatifs : ils dépendent de la piste, des pneus et du reste du setup. Les sens marqués «&nbsp;Manuel&nbsp;» viennent du manuel XRAY X10'26 &amp; XP10, les autres sont des règles générales de pan-car. Projet non officiel, sans lien avec XRAY.<span class="noprint"> — <a href="xp10-setup.html">Ouvrir la fiche de réglage interactive</a></span></p>
+
+<script>
+/* Link numbered pins on the car with their boxes (hover, focus, click). */
+const hl=(n,on)=>document.querySelectorAll('[data-n="'+n+'"]').forEach(e=>e.classList.toggle('hl',on));
+document.querySelectorAll('.b[data-n]').forEach(b=>{
+  b.addEventListener('mouseenter',()=>hl(b.dataset.n,true)); b.addEventListener('mouseleave',()=>hl(b.dataset.n,false));});
+document.querySelectorAll('.pin').forEach(p=>{
+  const n=p.dataset.n, box=document.querySelector('.b[data-n="'+n+'"]'); if(!box) return;
+  p.setAttribute('tabindex','0'); p.setAttribute('role','link');
+  p.setAttribute('aria-label',n+' — '+box.querySelector('h3').firstChild.nextSibling.textContent.trim());
+  const go=()=>{box.scrollIntoView({behavior:'smooth',block:'center'}); hl(n,true); setTimeout(()=>hl(n,false),1600);};
+  p.addEventListener('mouseenter',()=>hl(n,true)); p.addEventListener('mouseleave',()=>hl(n,false));
+  p.addEventListener('click',go); p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+</script>
+</body>
+</html>

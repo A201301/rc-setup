@@ -6,7 +6,7 @@ A rect is x0,y0,x1,y1 (e.g. 40,120,300,380).
 
   pdftool.py info    MANUAL.pdf
   pdftool.py preview MANUAL.pdf --pages 6-8 [--dpi 80] [--grid 50] [--out DIR]
-  pdftool.py svg     MANUAL.pdf PAGE x0,y0,x1,y1 OUT.svg [--text] [--jpeg 82] [--max-px 1400]
+  pdftool.py svg     MANUAL.pdf PAGE x0,y0,x1,y1 OUT.svg [--text] [--jpeg 82] [--max-px 1400] [--keep-stroke #RRGGBB]
   pdftool.py img     MANUAL.pdf PAGE x0,y0,x1,y1 OUT.png|OUT.jpg [--dpi 200] [--jpeg 82]
   pdftool.py batch   SPEC.json [--only name1,name2]
 
@@ -127,9 +127,167 @@ def wrap_base64(svg):
     return B64_DATA.sub(repl, svg)
 
 
-def export_svg(doc, page_no, rect, out, text=False, jpeg=None, max_px=None):
+PATH_TOKEN = re.compile(r'[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?')
+MATRIX = re.compile(r'matrix\(([^)]*)\)')
+
+
+def fmt_num(v, nd):
+    s = f'{v:.{nd}f}'.rstrip('0').rstrip('.')
+    return '0' if s in ('-0', '') else s
+
+
+def path_to_abs(d, m, nd):
+    """Path data `d` under matrix m=(a,b,c,d,e,f) with b=c=0, as absolute coordinates.
+    Handles the absolute M L H V C Z commands that PyMuPDF writes; returns a list of
+    subpaths, each a list of (cmd, [x, y, ...]) in output coordinates."""
+    a, b, c, dd, e, f = m
+    if abs(b) > 1e-9 or abs(c) > 1e-9:
+        raise ValueError('rotated or skewed path transforms are not handled')
+    tx = lambda x: a * x + e
+    ty = lambda y: dd * y + f
+    out, cur, cmd, x, y = [], None, None, 0.0, 0.0
+    toks = PATH_TOKEN.findall(d)
+    i = 0
+    while i < len(toks):
+        t = toks[i]
+        if t.isalpha():
+            cmd = t
+            i += 1
+            if cmd == 'Z':
+                cur.append(('Z', []))
+            continue
+        if cmd in 'ML':
+            x, y = float(toks[i]), float(toks[i + 1])
+            i += 2
+            if cmd == 'M':
+                cur = [('M', [tx(x), ty(y)])]
+                out.append(cur)
+                cmd = 'L'  # implicit lineto after the first pair
+            else:
+                cur.append(('L', [tx(x), ty(y)]))
+        elif cmd == 'H':
+            x = float(toks[i])
+            i += 1
+            cur.append(('L', [tx(x), ty(y)]))
+        elif cmd == 'V':
+            y = float(toks[i])
+            i += 1
+            cur.append(('L', [tx(x), ty(y)]))
+        elif cmd == 'C':
+            p = [float(v) for v in toks[i:i + 6]]
+            i += 6
+            x, y = p[4], p[5]
+            cur.append(('C', [tx(p[0]), ty(p[1]), tx(p[2]), ty(p[3]), tx(x), ty(y)]))
+        else:
+            raise ValueError(f'path command {cmd!r} not handled')
+    return out
+
+
+def subpath_bbox(sp):
+    xs = [v for _, pts in sp for v in pts[0::2]]
+    ys = [v for _, pts in sp for v in pts[1::2]]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def subpath_d(sp, nd):
+    parts = []
+    for cmd, pts in sp:
+        parts.append(cmd + ' '.join(fmt_num(v, nd) for v in pts))
+    return ''.join(parts)
+
+
+def cut_out(sp, x0, y0, x1, y1):
+    """Split subpath `sp` into pieces that stay outside the rect: segments ending inside are dropped,
+    straight segments that cross the edge are cut at it."""
+    ins = lambda x, y: x0 < x < x1 and y0 < y < y1
+    pieces, cur, px, py = [], None, None, None
+    for cmd, pts in sp:
+        if cmd == 'M':
+            px, py = pts
+            cur = [('M', pts)] if not ins(px, py) else None
+            if cur:
+                pieces.append(cur)
+            continue
+        if cmd == 'Z':
+            if cur and len(cur) > 1 and not ins(*sp[0][1]):
+                cur.append(('L', sp[0][1]))
+            px, py = sp[0][1]
+            continue
+        x, y = pts[-2], pts[-1]
+        a, b = ins(px, py), ins(x, y)
+        if not a and not b:
+            if cur is None:
+                cur = [('M', [px, py])]
+                pieces.append(cur)
+            cur.append((cmd, pts))
+        elif cmd == 'L' and a != b:
+            ox, oy, ix, iy = (x, y, px, py) if a else (px, py, x, y)
+            t = 1.0  # fraction from the outside point to the edge
+            for lim, o, i in ((x0, ox, ix), (x1, ox, ix), (y0, oy, iy), (y1, oy, iy)):
+                if (o - lim) * (i - lim) < 0:
+                    t = min(t, (lim - o) / (i - o))
+            ex, ey = ox + t * (ix - ox), oy + t * (iy - oy)
+            if a:
+                cur = [('M', [ex, ey]), ('L', [x, y])]
+                pieces.append(cur)
+            else:
+                if cur is None:
+                    cur = [('M', [px, py])]
+                    pieces.append(cur)
+                cur.append(('L', [ex, ey]))
+                cur = None
+        else:
+            cur = None
+        px, py = x, y
+    return [p for p in pieces if len(p) > 1]
+
+
+def strokes_only(svg, color, mirrors=(), nd=2):
+    """Keep only the paths stroked with `color` (e.g. '#575756') and no fill, merged into one <path>.
+
+    For a drawing over which a setup sheet has put its boxes, labels and arrows in another colour:
+    what is left is the bare drawing. Clip paths and masks are ignored (check they only clip to the
+    page before using this). `mirrors` is a list of (x0, y0, x1, y1, axis_y) in output coordinates:
+    subpaths lying fully inside the rect are copied, mirrored about the horizontal line y = axis_y,
+    and the lines already lying inside the area the copy covers are cut away."""
+    w = re.search(r'\bwidth="([^"]+)"', svg).group(1)
+    h = re.search(r'\bheight="([^"]+)"', svg).group(1)
+    body = svg.split('</defs>', 1)[-1]
+    subpaths, widths = [], set()
+    for tag in re.findall(r'<path\b[^>]*>', body):
+        if f'stroke="{color}"' not in tag or 'fill="none"' not in tag:
+            continue
+        m = MATRIX.search(tag)
+        mat = tuple(float(v) for v in m.group(1).split(',')) if m else (1, 0, 0, 1, 0, 0)
+        subpaths += path_to_abs(re.search(r'\bd="([^"]*)"', tag).group(1), mat, nd)
+        widths.add(re.search(r'stroke-width="([^"]+)"', tag).group(1))
+    inside = lambda sp, x0, y0, x1, y1: (lambda b: b[0] >= x0 and b[1] >= y0 and b[2] <= x1 and b[3] <= y1)(
+        subpath_bbox(sp))
+    for x0, y0, x1, y1, axis in mirrors:
+        part = [sp for sp in subpaths if inside(sp, x0, y0, x1, y1)]
+        b = [subpath_bbox(sp) for sp in part]
+        bx0, bx1 = min(v[0] for v in b), max(v[2] for v in b)
+        ty0, ty1 = 2 * axis - max(v[3] for v in b), 2 * axis - min(v[1] for v in b)
+        # the copy is a solid part (a wheel): lines found where it lands would show through it
+        subpaths = [piece for sp in subpaths for piece in cut_out(sp, bx0, ty0, bx1, ty1)]
+        subpaths += [[(c, [v if k % 2 == 0 else 2 * axis - v for k, v in enumerate(p)]) for c, p in sp]
+                     for sp in part]
+    if len(widths) > 1:
+        print(f'  note: several stroke widths {sorted(widths)}, using {max(widths)}', file=sys.stderr)
+    d = ''.join(subpath_d(sp, nd) for sp in subpaths)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
+            f'<path fill="none" stroke="{color}" stroke-width="{max(widths)}" stroke-linecap="round" '
+            f'stroke-linejoin="round" d="{d}"/>\n</svg>\n')
+
+
+def export_svg(doc, page_no, rect, out, text=False, jpeg=None, max_px=None, keep_stroke=None, mirror=()):
     tmp, page = clipped_doc(doc, page_no, rect)
     svg = page.get_svg_image(text_as_path=not text)
+    if keep_stroke:
+        rect = rect & get_page(doc, page_no).rect
+        mirrors = [(x0 - rect.x0, y0 - rect.y0, x1 - rect.x0, y1 - rect.y0, ay - rect.y0)
+                   for x0, y0, x1, y1, ay in mirror]
+        svg = strokes_only(svg, keep_stroke, mirrors)
     if jpeg:
         svg = shrink_images(svg, jpeg, max_px)
     svg = wrap_base64(svg)
@@ -191,7 +349,7 @@ def cmd_preview(a):
 
 def cmd_svg(a):
     doc = open_pdf(a.pdf)
-    size = export_svg(doc, a.page, parse_rect(a.rect), a.out, a.text, a.jpeg, a.max_px)
+    size = export_svg(doc, a.page, parse_rect(a.rect), a.out, a.text, a.jpeg, a.max_px, a.keep_stroke)
     print(f'{a.out}  {size / 1024:.0f} KB')
 
 
@@ -220,7 +378,8 @@ def cmd_batch(a):
         rect = parse_rect(o['rect']) if isinstance(o['rect'], str) else pymupdf.Rect(*o['rect'])
         out = os.path.join(out_dir, f"{o['name']}.{fmt}")
         if fmt == 'svg':
-            size = export_svg(doc, o['page'], rect, out, o.get('text', False), o.get('jpeg'), o.get('max_px'))
+            size = export_svg(doc, o['page'], rect, out, o.get('text', False), o.get('jpeg'), o.get('max_px'),
+                              o.get('keep_stroke'), o.get('mirror', ()))
             print(f"{o['name']:<16} p{o['page']:<3} svg  {size / 1024:6.0f} KB")
         else:
             size, w, h = export_img(doc, o['page'], rect, out, o.get('dpi', 200), o.get('jpeg', 82))
@@ -255,6 +414,8 @@ def main():
     s.add_argument('--text', action='store_true', help='keep text as <text> (smaller, needs fonts) instead of paths')
     s.add_argument('--jpeg', type=int, metavar='Q', help='re-encode embedded bitmaps as JPEG quality Q')
     s.add_argument('--max-px', type=int, help='with --jpeg: halve embedded bitmaps until under this size')
+    s.add_argument('--keep-stroke', metavar='#RRGGBB',
+                   help='keep only the unfilled paths stroked in this colour, merged into one path')
     s.set_defaults(fn=cmd_svg)
 
     s = sub.add_parser('img', help='export a page region as PNG or JPEG')

@@ -576,6 +576,7 @@ function helpHTML(){const b=(en,fr)=>'<b>'+L(en,fr)+'</b>';
   ].join('');}
 $('#bHelp').onclick=()=>{$('#helpT').textContent=L('Help','Aide'); $('#helpX').textContent=L('Close','Fermer'); $('#helpBody').innerHTML=helpHTML(); $('#helpBody').scrollTop=0; $('#dHelp').showModal();};
 $('#helpX').onclick=()=>$('#dHelp').close();
+$('#bCheat').onclick=()=>{location.href='cheatsheet.html';};
 $('#libSave').onclick=async()=>{const nm=$('#libName').value.trim()||'Setup '+new Date().toLocaleString(lang); const lib=LS.get(LIB,[]);
   const ex=lib.findIndex(s=>s.name===nm); const entry={name:nm,at:Date.now(),data:clone(state.cur)};
   if(ex>=0){if(!await ask({title:L('Overwrite "','Remplacer « ')+nm+L('"?',' » ?'),ok:L('Overwrite','Remplacer')})) return; lib[ex]=entry;} else lib.unshift(entry);

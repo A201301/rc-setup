@@ -1,0 +1,17 @@
+{
+ "pdf": "../../Xray-XP10/doc/x10_2026_set_up_sheet_blank.pdf",
+ "out": "../../Xray-XP10/img",
+ "defaults": {
+  "format": "svg"
+ },
+ "figs": [
+  {
+   "name": "top-view",
+   "page": 1,
+   "rect": [246, 612, 556, 785],
+   "keep_stroke": "#575756",
+   "mirror": [[295.5, 622, 335.2, 646.5, 698.13]],
+   "note": "Car top view of the blank set-up sheet (front left), drawing only: the sheet's boxes, labels and arrows are in #1d1d1b and dropped. Only the upper front wheel is drawn: it is mirrored about the car's centre line."
+  }
+ ]
+}
