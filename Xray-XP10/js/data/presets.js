@@ -5,7 +5,7 @@
    It is the only built-in XRAY setup. It starts from the XRAY basic sheet values (js/data/basic-setup.js,
    read from the official filled sheet by tools/sheet_layout.py; not offered as a setup of its own)
    and replaces the values where the manual gives a different initial setting.
-   Values the manual does not give (ride heights, droop, widths, toe, diff, shock angle shims…)
+   Values the manual does not give (ride heights, droop, widths, diff, shock angle shims…)
    stay as on the XRAY basic sheet. */
 const KIT={...BASIC,
   event:'',
@@ -15,6 +15,7 @@ const KIT={...BASIC,
   ecc_bush:'l0.5',    /* manual p.20: 0.5 bushing, orientation lower (basic sheet: lower 1.0) */
   c_oil:'700',        /* manual p.21: 700 cSt included for the center shock (basic sheet: 2000) */
   ack_shim2:'0',      /* manual p.25: no Ackermann shims for the initial setting (basic sheet: 3) */
+  toe:'0',            /* owner's choice: the manual gives no toe value, only 43 mm steering links (p.27); basic sheet: 1° */
   s_oil:'10000'       /* manual p.18: 10K cSt included */
 };
 const KIT_NAME='Manual initial setting (out of the box)';
