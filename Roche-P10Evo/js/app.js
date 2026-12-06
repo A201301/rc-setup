@@ -425,7 +425,6 @@ $('#bSetBase').onclick=async()=>{const nm=await ask({title:L('Set as baseline','
   if(nm===null) return; state.base=clone(state.cur); state.baseName=nm||L('My setup','Mon setup'); state.baseAt=Date.now(); persist(); toast(L('Baseline set','Référence définie'));};
 $('#bRevert').onclick=async()=>{if(!await ask({title:L('Revert to baseline','Revenir à la référence'),msg:L('Discard all changes and return to the baseline?','Annuler toutes les modifications et revenir à la référence ?'),ok:L('Revert','Revenir')})) return; state.cur=clone(state.base); persist(); toast(L('Reverted to baseline','Retour à la référence'));};
 $('#bNew').onclick=async()=>{if(!await ask({title:L('Blank sheet','Fiche vierge'),msg:L('Clear every field? (Your baseline is kept — press "Set as baseline" afterwards to start fresh.)','Vider tous les champs ? (La référence est conservée — appuyez ensuite sur « Définir comme référence » pour repartir de zéro.)'),ok:L('Clear','Vider')})) return; state.cur={}; persist(); toast(L('Cleared','Champs vidés'));};
-$('#bPrint').onclick=()=>window.print();
 /* Export: in the claude.ai artifact viewer use its downloads capability; standalone file falls back to a plain download link */
 const dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
 function linkSave(filename,blob){const a=el('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
@@ -624,6 +623,8 @@ bMenu.onclick=e=>{e.stopPropagation(); menuOpen(menu.hidden);};
 menu.addEventListener('click',e=>{if(e.target.closest('button')) menuOpen(false);});
 document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.menuwrap')) menuOpen(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){menuOpen(false); bMenu.focus();}});
+/* Cmd/Ctrl+P prints the setup sheet, the only printable view */
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key.toLowerCase()==='p'){e.preventDefault(); $('#sheetPrint').click();}});
 menu.addEventListener('keydown',e=>{const it=[...menu.querySelectorAll('button')], i=it.indexOf(document.activeElement);
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault(); it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus();}});
 
