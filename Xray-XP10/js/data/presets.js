@@ -27,7 +27,7 @@ const HAGBERG={
   f_brace:'stiff',w_axle:'trail',st_block:'alu',ack_pos:'inside',ack_shim:'0',ack_shim2:'3',servo_saver:'adj_in',linkage:'1',
   f_width:'215',toe:'0.75',wheelbase:'std',steer_lock:'24',offset_shim:'0',
   chassis:'carbon',flex:['front','midfront','middle'],battery_type:'mid',servo_size:'standard',servo_mount:'fixed',servo_post:'1',
-  c_oil:'2000',c_rebound:'0',shock_re_shim:'2',b_type:'straight',s_oil:'60000',
+  c_type:'shock',c_oil:'2000',c_rebound:'0',shock_re_shim:'2',b_type:'straight',s_oil:'60000',
   pod_angle:'0.8',rc_over:'1',rc_under:'0',pivot_pos:'middle',link_fr_shim:'2',link_re_shim:'0',pod_link:'middle',ecc_bush:'h0.5',
   r_rh:'6.8',droop:'1.25',diff_type:'ball',diff:'5',r_axle:'steel',r_width:'233',motor_shim:'0',
   f_tire:'Hot Race 37',r_tire:'Hot Race 30',f_dia:'56.5',r_dia:'57.5',f_add:'Spider Red',r_add:'Spider Red',
@@ -36,7 +36,7 @@ const HAGBERG={
   motor:'HW G3 4.5T',esc:'HW XR10 PRO G3',servo:'Sanwa PGS-LHR',batt:'Team EAM 7700',spur:'81',pinion:'14',
   body:'Mirage 0.5mm, 148mm height, side wings 28mm above body',
   memo:'X12 side shocks used, C=1.5 spring. X-stiff rear long bump spring. Front brace - 1x mounted below arm.\n'+
-   'Sheet notes: front shock shim written as "Nut"; center shock / center tube not ticked; additive area "Full"; rollout 31 mm as written.'};
+   'Sheet notes: front shock shim written as "Nut"; additive area "Full"; rollout 31 mm as written.'};
 const PRESETS=[
   {name:KIT_NAME,data:KIT},
   {name:'Alexander Hagberg – PRO10 EuroCup, MRTE (2026-07-04)',data:HAGBERG}
