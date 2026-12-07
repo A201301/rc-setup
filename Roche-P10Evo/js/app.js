@@ -441,7 +441,8 @@ $('#bExport').onclick=async()=>{const name=(state.cur.track||'setup')+'-'+(state
 };
 const SHEET_SRC='svg/sheet.svg', sheetURL=()=>SHEET_SRC;
 /* The sheet's SVG text is needed to print/download it with the values drawn on top. fetch() needs the page to be served over http(s). */
-const sheetText=(()=>{let p=null; return ()=>p||(p=fetch(SHEET_SRC).then(r=>{if(!r.ok) throw new Error(r.status); return r.text();}).catch(e=>{p=null; throw e;}));})();
+let SHEET_TXT=null;
+const sheetText=(()=>{let p=null; return ()=>p||(p=fetch(SHEET_SRC).then(r=>{if(!r.ok) throw new Error(r.status); return r.text();}).then(t=>SHEET_TXT=t).catch(e=>{p=null; throw e;}));})();
 const sheetFail=()=>toast(L('Could not load svg/sheet.svg — open the page from a web server (e.g. GitHub Pages), not as a local file','Impossible de charger svg/sheet.svg — ouvrez la page depuis un serveur web (ex. GitHub Pages), pas en fichier local'));
 /* field id → its boxes on the sheet (fields without a box are written in the MEMO area and get no button) */
 let SHEET_BOXES=null;
@@ -508,7 +509,8 @@ function sheetOverlay(interactive){
     `<g fill="${ink}" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700">${txt.join('')}</g>`+
     (interactive?`<g class="hits">${hits.join('')}</g>`:'');
 }
-async function sheetFileSVG(){const base=(await sheetText()).trim(), inner=base.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+async function sheetFileSVG(){return sheetSVG(await sheetText());}
+function sheetSVG(txt){const base=txt.trim(), inner=base.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${SHEET_VB}">${inner}${sheetOverlay(false)}</svg>`;}
 function renderSheet(){const ov=$('#sheetOv'); ov.innerHTML=sheetOverlay(true);
   ov.querySelectorAll('[data-j]').forEach(r=>r.onclick=()=>{$('#dSheet').close(); jump(r.dataset.j);});}
@@ -522,9 +524,13 @@ function openSheet(focus){const d=$('#dSheet'), sh=d.querySelector('.sheet'), sc
   else sc.scrollTop=0;}
 $('#bSheet').onclick=()=>openSheet();
 $('#sheetX').onclick=()=>$('#dSheet').close();
-$('#sheetPrint').onclick=async()=>{const p=$('#sheetPrintArea'); try{p.innerHTML=await sheetFileSVG();}catch(e){sheetFail(); return;} document.body.classList.add('psheet');
-  const done=()=>{document.body.classList.remove('psheet'); p.innerHTML=''; removeEventListener('afterprint',done);};
-  addEventListener('afterprint',done); try{window.print();}catch(e){done();} setTimeout(()=>{if(document.body.classList.contains('psheet')&&!matchMedia('print').matches) done();},1500);};
+/* Printing always gives the setup sheet only (CSS hides everything else), whether it comes from
+   the Print button, Cmd/Ctrl+P or the browser's own menu: the sheet is drawn before printing and removed after. */
+const fillPrint=()=>{if(SHEET_TXT) $('#sheetPrintArea').innerHTML=sheetSVG(SHEET_TXT);};
+addEventListener('beforeprint',fillPrint);
+addEventListener('afterprint',()=>{$('#sheetPrintArea').innerHTML='';});
+sheetText().catch(()=>{});
+$('#sheetPrint').onclick=async()=>{try{await sheetText();}catch(e){sheetFail(); return;} fillPrint(); window.print();};
 $('#sheetDl').onclick=async()=>{let svg; try{svg=await sheetFileSVG();}catch(e){sheetFail(); return;}
   const name=(state.cur.track||'setup')+'-'+(state.cur.date||new Date().toISOString().slice(0,10));
   const filename='p10w-evo2-sheet-'+name.replace(/[^\w.-]+/g,'_')+'.html';

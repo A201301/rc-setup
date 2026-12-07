@@ -375,25 +375,9 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   .subhead{margin-top:8px}
 }
 @media print{
-  body.psheet>*:not(#sheetPrintArea){display:none!important}
-  body.psheet{background:#fff}
-  body.psheet #sheetPrintArea{display:block!important;page:sheet}
-  body.psheet #sheetPrintArea svg{display:block;width:210mm;height:297mm}
-  .top .actions,.basebar .btn,aside .ah .mini,.toast,.secnav,.figbtn,.tbtns{display:none!important}
-  .card>header::before,.chev,.csum{display:none!important}
-  .card.collapsed>.fields{display:grid!important}
-  .card.collapsed>.figs{display:flex!important}
-  .top{position:static}
+  body>*:not(#sheetPrintArea){display:none!important}
   body{background:#fff}
-  .layout{grid-template-columns:1fr;padding:0}
-  main{grid-template-columns:1fr 1fr}
-  aside{position:static;transform:none!important;max-height:none;box-shadow:none}
-  .ab{overflow:visible}
-  .card{break-inside:avoid;box-shadow:none;border:1px solid var(--line)}
-  main.masonry{grid-auto-rows:auto;row-gap:18px}
-  main.masonry>.card{grid-row-end:auto!important;grid-row-start:auto!important;grid-column:auto!important}
-  main.masonry>.card.wide{grid-column:1/-1!important}
-  .field{background:none}
-  .num button{display:none}
+  #sheetPrintArea{display:block!important;page:sheet}
+  #sheetPrintArea svg{display:block;width:210mm;height:297mm}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
