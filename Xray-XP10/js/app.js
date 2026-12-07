@@ -445,7 +445,8 @@ function sheetOverlay(interactive){
   const nf=n=>Number(n).toLocaleString(lang,{maximumFractionDigits:2,useGrouping:false});
   const gc=gearing(c);
   const val=id=>{
-    if(id==='fdr') return gc.fdr?gc.fdr.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2}):'';
+    /* final drive ratio / rollout (mm) share the sheet's single FDR box */
+    if(id==='fdr') return gc.fdr?gc.fdr.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})+(gc.ro?' / '+nf(Math.round(gc.ro*10)/10):''):'';
     const f=F[id], v=c[id]; if(!f||v==null||v==='') return '';
     if(f.t==='bands') return Array.isArray(v)&&v.some(Boolean)?Math.round(cover(v)*100)+' %':'';
     if(f.t==='date'){const d=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/); return d?d[3]+'/'+d[2]+'/'+d[1]:String(v);}
