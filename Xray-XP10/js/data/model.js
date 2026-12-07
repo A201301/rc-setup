@@ -146,7 +146,7 @@ const SECTIONS=[
  ]},
  {id:'side',title:'Side damping & springs',zone:'side',fields:[
   {id:'s_oil',l:'Side tube oil',t:'oil',unit:'cst',src:'general',fx:{S:.5,R:-.2,T:-.2,M:-.2},
-   info:'Oil on the composite side tubes. Kit: 10K cSt. Manual p.18: harder oils for high traction, softer for low traction or asphalt. Re-oil once per race day. This value is for the kit side tubes (friction dampers). Oil-filled side shocks (e.g. XRAY X12) use shock oil in the hundreds of cSt: the two values do not compare.',
+   info:'Oil on the composite side tubes. Kit: 10K cSt. Manual p.18: harder oils for high traction, softer for low traction or asphalt. Re-oil once per race day. This value is for the kit side tubes (friction dampers). Some drivers fit XRAY X12 side dampers instead, with oil around 50-60K cSt.',
    more:'Thicker side oil: slower pod roll — more stable, less rear grip.',less:'Thinner side oil: faster roll — more rear grip and responsiveness.'},
   {id:'s_spring',l:'Side springs',t:'opt',ord:true,other:true,cls:'full',src:'general',opts:[
    {v:'0.5',l:'0.5',s:'black',sheet:'0.5'},{v:'0.6',l:'0.6',s:'silver · X10',sheet:'0.6'},{v:'0.9',l:'0.9',s:'gold',sheet:'0.9'},
