@@ -528,20 +528,12 @@ $('#sheetX').onclick=()=>$('#dSheet').close();
    the Print button, Cmd/Ctrl+P or the browser's own menu: the sheet is drawn before printing and removed after. */
 const fillPrint=()=>{if(SHEET_TXT) $('#sheetPrintArea').innerHTML=sheetSVG(SHEET_TXT);};
 addEventListener('beforeprint',fillPrint);
-addEventListener('afterprint',()=>{$('#sheetPrintArea').innerHTML='';});
+/* Phones (iOS Safari) can stay zoomed in after printing: briefly cap the viewport scale to bring it back to 100 % */
+const resetZoom=()=>{const vp=document.querySelector('meta[name=viewport]'); if(!vp) return; const v=vp.content;
+  vp.content=v+',maximum-scale=1'; setTimeout(()=>{vp.content=v;},300);};
+addEventListener('afterprint',()=>{$('#sheetPrintArea').innerHTML=''; resetZoom();});
 sheetText().catch(()=>{});
-/* Phones and tablets: iOS Safari leaves the page zoomed in after printing it, so the sheet is printed from its own tab
-   (opened synchronously in the click so it is not blocked as a popup); close that tab to come back. */
-const TOUCH=matchMedia('(pointer:coarse)').matches;
-function printInTab(){const w=window.open('','_blank'); if(!w) return false;
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P10W</title>'+
-    '<style>@page{size:A4;margin:0}html,body{margin:0;background:#fff}svg{display:block;width:100%;height:auto}'+
-    'p{font:15px -apple-system,Helvetica,Arial,sans-serif;text-align:center;margin:12px}button{font:inherit;padding:8px 16px}@media print{p{display:none}}</style></head><body>'+
-    '<p><button onclick="print()">'+L('Print','Imprimer')+'</button> '+L('Close this tab when done.','Fermez cet onglet une fois terminé.')+'</p>'+
-    sheetSVG(SHEET_TXT)+'<script>addEventListener("load",()=>setTimeout(()=>print(),300))<\/script></body></html>');
-  w.document.close(); return true;}
-$('#sheetPrint').onclick=async()=>{if(!SHEET_TXT){try{await sheetText();}catch(e){sheetFail(); return;}}
-  if(TOUCH&&printInTab()) return; fillPrint(); window.print();};
+$('#sheetPrint').onclick=async()=>{try{await sheetText();}catch(e){sheetFail(); return;} fillPrint(); window.print();};
 $('#sheetDl').onclick=async()=>{let svg; try{svg=await sheetFileSVG();}catch(e){sheetFail(); return;}
   const name=(state.cur.track||'setup')+'-'+(state.cur.date||new Date().toISOString().slice(0,10));
   const filename='p10w-evo2-sheet-'+name.replace(/[^\w.-]+/g,'_')+'.html';
