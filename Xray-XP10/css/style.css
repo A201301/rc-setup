@@ -378,6 +378,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   body>*:not(#sheetPrintArea){display:none!important}
   body{background:#fff}
   #sheetPrintArea{display:block!important;page:sheet}
-  #sheetPrintArea svg{display:block;width:210mm;height:297mm}
+  #sheetPrintArea{width:100%}
+  #sheetPrintArea svg{display:block;width:100%;height:auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

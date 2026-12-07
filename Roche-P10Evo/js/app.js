@@ -472,7 +472,7 @@ function sheetOverlay(interactive){
     return String(v).trim();};
   const hit=(id,b)=>{if(interactive) hits.push(`<rect class="sh" x="${b[0]}" y="${b[1]}" width="${(b[2]-b[0]).toFixed(1)}" height="${(b[3]-b[1]).toFixed(1)}" data-j="${id}"><title>${esc(T((F[id]||{}).l||''))}</title></rect>`);};
   const write=(s,b,o={})=>{const [x0,y0,x1,y1]=b, pl=o.pl??2.5, pr=o.pr??2.5, W=x1-x0-pl-pr, cw=o.cw||.63;
-    let fs=o.fs||Math.min(8.5,(y1-y0)*.6); if(s.length*cw*fs>W){fs=Math.max(o.min||4.6,W/(s.length*cw));
+    let fs=o.fs||Math.min(10.5,(y1-y0)*.75); if(s.length*cw*fs>W){fs=Math.max(o.min||4.6,W/(s.length*cw));
       if(s.length*cw*fs>W) s=s.slice(0,Math.max(1,Math.floor(W/(cw*fs))-1))+'…';}
     const a=o.a||'l', x=a==='l'?x0+pl:a==='r'?x1-pr:(x0+pl+x1-pr)/2, y=o.y??((y0+y1)/2+fs*.36);
     txt.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs.toFixed(2)}"${a==='l'?'':` text-anchor="${a==='r'?'end':'middle'}"`}>${esc(s)}</text>`);};
@@ -528,7 +528,10 @@ $('#sheetX').onclick=()=>$('#dSheet').close();
    the Print button, Cmd/Ctrl+P or the browser's own menu: the sheet is drawn before printing and removed after. */
 const fillPrint=()=>{if(SHEET_TXT) $('#sheetPrintArea').innerHTML=sheetSVG(SHEET_TXT);};
 addEventListener('beforeprint',fillPrint);
-addEventListener('afterprint',()=>{$('#sheetPrintArea').innerHTML='';});
+/* Phones (iOS Safari) can stay zoomed in after printing: briefly cap the viewport scale to bring it back to 100 % */
+const resetZoom=()=>{const vp=document.querySelector('meta[name=viewport]'); if(!vp) return; const v=vp.content;
+  vp.content=v+',maximum-scale=1'; setTimeout(()=>{vp.content=v;},300);};
+addEventListener('afterprint',()=>{$('#sheetPrintArea').innerHTML=''; resetZoom();});
 sheetText().catch(()=>{});
 $('#sheetPrint').onclick=async()=>{try{await sheetText();}catch(e){sheetFail(); return;} fillPrint(); window.print();};
 $('#sheetDl').onclick=async()=>{let svg; try{svg=await sheetFileSVG();}catch(e){sheetFail(); return;}
