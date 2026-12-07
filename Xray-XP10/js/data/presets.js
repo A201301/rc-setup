@@ -38,8 +38,7 @@ const HAGBERG={
   f_area:[true,true,true,true,true,true,true,true],r_area:[true,true,true,true,true,true,true,true],
   motor:'HW G3 4.5T',esc:'HW XR10 PRO G3',servo:'Sanwa PGS-LHR',batt:'Team EAM 7700',spur:'81',pinion:'14',
   body:'Mirage 0.5mm, 148mm height, side wings 28mm above body',
-  memo:'X12 side dampers used, C=1.5 spring (side oil written 600 on his sheet: a typo for 60K cSt, the usual 50-60K range for X12 side dampers). X-stiff rear long bump spring. Front brace - 1x mounted below arm.\n'+
-   'Sheet notes: front shock shim written as "Nut"; additive area "Full"; rollout 31 mm as written.'};
+  memo:'X12 side shocks used, C=1.5 spring. X-stiff rear long bump spring. Front brace - 1x mounted below arm.'};
 const PRESETS=[
   {name:KIT_NAME,data:KIT},
   {name:'Alexander Hagberg – PRO10 EuroCup, MRTE (2026-07-04)',data:HAGBERG}
