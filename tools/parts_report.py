@@ -151,6 +151,15 @@ def toni_search(ref):
 A_LABEL = {'stock': 'En stock', 'last': 'Derniers articles', 'out': 'Rupture', '?': 'Inconnu'}
 T_LABEL = {'stock': 'En stock', 'out': 'Rupture', '?': 'Inconnu'}
 
+# Parts most likely to break or wear out, from general 1/10 pan car experience (no breakage statistics).
+RISK = {
+    'Choc avant': ['372261', '375220', '372143', '372096', '371215', '372215', '372225'],
+    'Direction': ['372661', '372662', '322610', '372503'],
+    'Arrière': ['375012', '375892', '371187', '371186'],
+    'Usure': ['375080', '375050', '106211', '378141', '378153', '309402'],
+}
+RISK_OF = {ref: kind for kind, refs in RISK.items() for ref in refs}
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -178,13 +187,13 @@ def main():
     with open(out, 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['ref', 'description', 'type', 'x10_aussi', 'aigoin_prix', 'aigoin_dispo',
-                    'tonisport_prix', 'tonisport_dispo', 'releve'])
+                    'tonisport_prix', 'tonisport_dispo', 'risque', 'releve'])
         for p in parts:
             ap_, tp = A.get(p['ref']), T.get(p['ref'])
             w.writerow([p['ref'], p['description'], p['type'], 'oui' if p['x10'] else 'non',
                         f'{ap_[0]:.2f}' if ap_ and ap_[0] is not None else '', A_LABEL[ap_[1]] if ap_ else 'Non référencé',
                         f'{tp[0]:.2f}' if tp and tp[0] is not None else '', T_LABEL[tp[1]] if tp else 'Non référencé',
-                        today])
+                        RISK_OF.get(p['ref'], ''), today])
 
     none = [p for p in parts if not ok((A.get(p['ref']) or (0, ''))[1]) and not ok((T.get(p['ref']) or (0, ''))[1])]
     print(f"Aigoin: {sum(ok((A.get(p['ref']) or (0, ''))[1]) for p in parts)} available, "
