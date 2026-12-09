@@ -84,3 +84,11 @@ python3 tools/sheet_layout.py tools/specs/xp10-sheet-map.json
 - `sheet_fields.py` lit les champs du formulaire : nom, position, options et valeur.
 - `tools/specs/xp10-sheet-map.json` relie chaque réglage de la page à son champ sur la fiche.
 - `sheet_layout.py` génère `js/data/sheet-layout.js` (où écrire chaque valeur sur `svg/sheet.svg`) et `js/data/basic-setup.js` (le setup de base). Ces deux fichiers ne se modifient pas à la main.
+
+## Disponibilité des pièces XP10
+
+```sh
+tools/.venv/bin/python tools/parts_report.py [--options]
+```
+
+Lit les pièces XP10 de la parts list XRAY (`Xray-XP10/doc/x10_2026_part_list.pdf`), relève prix et stock chez Aigoin Racing et Tonisport, écrit `tools/out/xp10_parts_<date>.csv` et affiche les changements depuis le relevé précédent. Dans Claude Code, `/xp10-parts-report` lance le script et met à jour la page du rapport.
